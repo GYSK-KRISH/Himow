@@ -122,10 +122,11 @@ def welcome_new_member(event, say):
         return
 
     say(
-        text=(f":yayayayayay::yayayayayay::yayayayayay: everyone, welcome  <@{user}> to hackmalayas! :cat-heart: if you have any doubts or need help, feel free to ask in <#{HELP_ID}>. Let's make this community awesome! :cat-heart::yayayayayay: "
+        text=(f":yayayayayay::yayayayayay::yayayayayay: :cat-heart: welcome to hackmalayas! <@{user}> :cat-heart: if you have any doubts or need help, feel free to ask in <#{HELP_ID}>. Let's make this community awesome! :cat-heart::yayayayayay: :yayayayayay::yayayayayay:"
         ),
         channel=channel
     )
+
 
 
 
