@@ -17,7 +17,8 @@ MAIN_CHANNEL_ID = "C0CJYJLNJJU"
 BULLETIN_ID = "C0CKT7C6NTW"
 GREETING_WORDS = ["hi", "hii","elloo","elloooo","ellooo"]
 MEOW_WORDS = ["meow :cat-heart: ", "meow", "meowww", ":cat-heart: meowwww", "meow :cat-heart: meow", ":cat-heart: meow meoww", "meow meowww :cat-heart:","meoww"]
-# "good morning","good afternoon", "good evening" ,"gn","gnnn","gnn","good night","gmm","gmmm"]
+GM_WORDS = ["good morning","gmm","gmmm"]
+GN_WORDS = ["gn","gnnn","gnn","good night"]
 HELP_WORDS = ["help", "help me", "need help", "anyone help", "support","how many "]
 BAD_WORDS = ["wtf","fu_k","fuck","f_ck","f_u_c_k","fucking","bitch","asshole","wf"]
 THREAD_REPLY_COUNT = {}
@@ -74,6 +75,22 @@ def on_message(event, say):
         )
         return
 
+    # Good morning
+    if clean_text in GM_WORDS:
+        say(
+            text=f"MEOWWW :cat-heart: Good morning :cat-heart: ",
+            thread_ts=thread
+        )
+        return
+
+    # Good night
+    if clean_text in GN_WORDS:
+        say(
+            text=f"MEOWWW :cat-heart: Good night :goodnight: :sleep: ",
+            thread_ts=thread
+        )
+        return
+
     #help
     if any(word in lcase for word in HELP_WORDS):
         say(
@@ -105,7 +122,7 @@ def welcome_new_member(event, say):
         return
 
     say(
-        text=(f"MEOWWW :cat-heart: everyone, welcome  <@{user}> to hackmalayas! :cat-heart: if you have any doubts or need help, feel free to ask in <#{HELP_ID}>. Let's make this community awesome! :cat-heart: "
+        text=(f":yayayayayay::yayayayayay::yayayayayay: everyone, welcome  <@{user}> to hackmalayas! :cat-heart: if you have any doubts or need help, feel free to ask in <#{HELP_ID}>. Let's make this community awesome! :cat-heart::yayayayayay: "
         ),
         channel=channel
     )
