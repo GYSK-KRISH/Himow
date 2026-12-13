@@ -13,8 +13,8 @@ load_dotenv()
 app = App(token=os.environ.get("SLACK_BOT_TOKEN"))
 
 ID = ["U0A8AA05GMC","U0AS3UCTVKK","U0ANSBEJBC7","U0C5YJG8XM4"]
-HELP_ID = "C0CKR2D2M6D"
-MAIN_CHANNEL_ID = "C0CJYJLNJJU"
+HELP_ID = "F0CRG6AF00Z"
+MAIN_CHANNEL_ID = "C0CS8FW2UJC"
 BULLETIN_ID = "C0CKT7C6NTW"
 BOT_ID = "D0CRSRP125R"
 GREETING_WORDS = ["hi", "hii","elloo","elloooo","ellooo","hi <@{BOT_ID}>","hello","hello <@{BOT_ID}> ","hey","heyy","heyyy","heyyyy","heyyyyy","heyyyyyy","heyyyyyyy","heyyyyyyyy","heyyyyyyyyy"]
@@ -105,7 +105,7 @@ def on_message(event, say):
     if any(word in lcase for word in HELP_WORDS):
         say(
             #text=f"MEOWWW :cat-heart: <@{user}> Need help then ask in <#{HELP_ID}> if not need any help then you can cat meowww :cat-heart: ",
-            text=f"MEOWWW :cat-heart: <@{user}> Need help then ask in, if not need any help then you can cat meowww :cat-heart: ",
+            text=f"MEOWWW :cat-heart: <@{user}> Need help then ask in <#{HELP_ID}>  if not need any help then you can cat meowww :cat-heart: ",
             thread_ts=thread
         )
         return
