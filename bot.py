@@ -88,7 +88,7 @@ def on_message(event, say):
     # Good morning
     if clean_text in GM_WORDS:
         say(
-            text=f"MEOWWW :cat-heart: Good morning :cat-heart: ",
+            text=f"MEOWWW :cat-heart: Good morning :sunrise: ",
             thread_ts=thread
         )
         return
