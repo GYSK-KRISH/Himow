@@ -17,13 +17,14 @@ HELP_ID = "C0CKR2D2M6D"
 MAIN_CHANNEL_ID = "C0CJYJLNJJU"
 BULLETIN_ID = "C0CKT7C6NTW"
 BOT_ID = "D0CRSRP125R"
-GREETING_WORDS = ["hi", "hii","elloo","elloooo","ellooo","hi <@{BOT_ID}>","hello","hey","heyy","heyyy","heyyyy","heyyyyy","heyyyyyy","heyyyyyyy","heyyyyyyyy","heyyyyyyyyy"]
-MEOW_WORDS = ["meow :cat-heart: ", "meow", "meowww", ":cat-heart: meowwww", "meow :cat-heart: meow", ":cat-heart: meow meoww", "meow meowww :cat-heart:","meoww"]
-GM_WORDS = ["good morning","gmm","gmmm"]
-GN_WORDS = ["gn","gnnn","gnn","good night"]
+GREETING_WORDS = ["hi", "hii","elloo","elloooo","ellooo","hi <@{BOT_ID}>","hello","hello <@{BOT_ID}> ","hey","heyy","heyyy","heyyyy","heyyyyy","heyyyyyy","heyyyyyyy","heyyyyyyyy","heyyyyyyyyy"]
+MEOW_WORDS = ["meow :cat-heart: ", "meow", "meowww", ":cat-heart: meowwww", "meow :cat-heart: meow", ":cat-heart: meow meoww", "meow meowww :cat-heart:","meoww","meowwwww","meoww <@{BOT_ID}>","meowww <@{BOT_ID}>","meowwwww <@{BOT_ID}>"]
+GM_WORDS = ["good morning","gmm","gmmm","gm","good morning <@{BOT_ID}>"]
+GN_WORDS = ["gn","gnnn","gnn","good night","good night <@{BOT_ID}>"]
 HELP_WORDS = ["help", "help me", "need help", "anyone help", "support","how many "]
 BAD_WORDS = ["wtf","fu_k","fuck","f_ck","f_u_c_k","fucking","bitch","asshole","wf"]
-OK_WORDS = ["OK","OKKK","OKO","ok","okk","okay"]
+OK_WORDS = ["OK","OKKK","OKO","ok","okk","okay","okkk","okkkk","okkkkk","okkkkkk","okkkkkkk","okkkkkkkk"]
+
 THREAD_REPLY_COUNT = {}
 
 def reply_limit(user, thread):
