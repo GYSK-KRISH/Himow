@@ -145,9 +145,6 @@ def welcome_new_member(event, say):
 
 
 
-
-
-
 if __name__ == "__main__":
     print("meowWw krish")
     SocketModeHandler(app , os.environ.get("SLACK_APP_TOKEN")).start()
