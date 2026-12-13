@@ -124,6 +124,8 @@ def on_message(event, say):
             timestamp=event.get("ts"),
             name="oke"
         )
+        print("OK")
+    
     return
 
 # Welcome new members
