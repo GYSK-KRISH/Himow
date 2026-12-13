@@ -30,7 +30,7 @@ def reply_limit(user, thread):
     key= (user, thread)
 
     count = THREAD_REPLY_COUNT.get(key, 0)
-    if count >= 6:
+    if count >= 5:
         return False
     THREAD_REPLY_COUNT[key] = count + 1
     return True
@@ -50,8 +50,8 @@ def on_message(event, say):
     user = event.get("user")
     thread = event.get("thread_ts") or event.get("ts")
 
-    if not reply_limit(user, thread):
-        return
+    ##if not reply_limit(user, thread):
+    ##    return
 
 
     # Bad words
@@ -111,6 +111,9 @@ def on_message(event, say):
         
     # Meow
     if clean_text in MEOW_WORDS:
+
+        if not reply_limit(user, thread):
+            return
         say(
             text=f"MEOWWW :cat-heart:  <@{user}> ",
             thread_ts=thread
@@ -119,6 +122,8 @@ def on_message(event, say):
 
     # ok
     if any(word in clean_text.split()for word in OK_WORDS):
+        print("1")
+
         app.client.reactions_add(
             channel=event.get("channel"),
             timestamp=event.get("ts"),
@@ -150,3 +155,4 @@ def welcome_new_member(event, say):
 if __name__ == "__main__":
     print("meowWw krish")
     SocketModeHandler(app , os.environ.get("SLACK_APP_TOKEN")).start()
+    
