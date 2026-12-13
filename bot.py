@@ -1,6 +1,7 @@
 import os
 import random
 import re 
+import time 
 from dotenv import load_dotenv
 from slack_bolt import App
 from slack_bolt.adapter.socket_mode import SocketModeHandler
@@ -15,12 +16,14 @@ ID = ["U0A8AA05GMC","U0AS3UCTVKK","U0ANSBEJBC7","U0C5YJG8XM4"]
 HELP_ID = "C0CKR2D2M6D"
 MAIN_CHANNEL_ID = "C0CJYJLNJJU"
 BULLETIN_ID = "C0CKT7C6NTW"
-GREETING_WORDS = ["hi", "hii","elloo","elloooo","ellooo"]
+BOT_ID = "D0CRSRP125R"
+GREETING_WORDS = ["hi", "hii","elloo","elloooo","ellooo","hi <@{BOT_ID}>","hello","hey","heyy","heyyy","heyyyy","heyyyyy","heyyyyyy","heyyyyyyy","heyyyyyyyy","heyyyyyyyyy"]
 MEOW_WORDS = ["meow :cat-heart: ", "meow", "meowww", ":cat-heart: meowwww", "meow :cat-heart: meow", ":cat-heart: meow meoww", "meow meowww :cat-heart:","meoww"]
 GM_WORDS = ["good morning","gmm","gmmm"]
 GN_WORDS = ["gn","gnnn","gnn","good night"]
 HELP_WORDS = ["help", "help me", "need help", "anyone help", "support","how many "]
 BAD_WORDS = ["wtf","fu_k","fuck","f_ck","f_u_c_k","fucking","bitch","asshole","wf"]
+OK_WORDS = ["OK","OKKK","OKO","ok","okk","okay"]
 THREAD_REPLY_COUNT = {}
 
 def reply_limit(user, thread):
@@ -62,9 +65,15 @@ def on_message(event, say):
     # Mention
     if any(f"<@{uid}>" in text for uid in ID):
         say(
-            text=f"I will be here with in min wait for some <@{user}>",
+            text=f" <@{user}> Please allow me a moment to prepare a response.... I will get back to you shortly! :cat-heart: ",
             thread_ts=thread
-        )
+        ) 
+
+        app.client.reactions_add(
+                    channel=event.get("channel"),
+                    timestamp=event.get("ts"),
+                    name="cat_typing"
+                )
         return
 
     # Greeting
@@ -107,9 +116,15 @@ def on_message(event, say):
             thread_ts=thread
         )
         return
+
+    # ok
+    if any(word in clean_text.split()for word in OK_WORDS):
+        app.client.reactions_add(
+            channel=event.get("channel"),
+            timestamp=event.get("ts"),
+            name="oke"
+        )
     return
-
-
 
 # Welcome new members
 @app.event("member_joined_channel")
@@ -126,6 +141,9 @@ def welcome_new_member(event, say):
         ),
         channel=channel
     )
+
+
+
 
 
 
