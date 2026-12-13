@@ -80,7 +80,7 @@ def on_message(event, say):
     # Greeting
     if clean_text in GREETING_WORDS:
         say(
-            text=f"MEOWWW :cat-heart: Hello <@{user}>! Welcome to hackmalayas! ",
+            text=f"MEOWWW :cat-heart: Hello <@{user}>! Welcome to meghaclub! ",
             thread_ts=thread
         )
         return
@@ -104,7 +104,8 @@ def on_message(event, say):
     #help
     if any(word in lcase for word in HELP_WORDS):
         say(
-            text=f"MEOWWW :cat-heart: <@{user}> Need help then ask in <#{HELP_ID}> if not need any help then you can cat meowww :cat-heart: ",
+            #text=f"MEOWWW :cat-heart: <@{user}> Need help then ask in <#{HELP_ID}> if not need any help then you can cat meowww :cat-heart: ",
+            text=f"MEOWWW :cat-heart: <@{user}> Need help then ask in, if not need any help then you can cat meowww :cat-heart: ",
             thread_ts=thread
         )
         return
@@ -145,7 +146,8 @@ def welcome_new_member(event, say):
         return
 
     say(
-        text=(f":yayayayayay::yayayayayay::yayayayayay: :cat-heart: welcome to hackmalayas! <@{user}> :cat-heart: if you have any doubts or need help, feel free to ask in <#{HELP_ID}>. Let's make this community awesome! :cat-heart::yayayayayay: :yayayayayay::yayayayayay:"
+        #text=(f":yayayayayay::yayayayayay::yayayayayay: :cat-heart: welcome to meghaclub! <@{user}> :cat-heart: if you have any doubts or need help, feel free to " #ask in <#{HELP_ID}>. Let's make this community awesome! :cat-heart::yayayayayay: :yayayayayay::yayayayayay:"
+        text=(f":yayayayayay::yayayayayay::yayayayayay: :cat-heart: welcome to meghaclub! <@{user}> :cat-heart: if you have any doubts or need help, feel free to ask  Let's make this community awesome! :cat-heart::yayayayayay: :yayAYAYAYAY: :yayAYAYAYAY:"
         ),
         channel=channel
     )
