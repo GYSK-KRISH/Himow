@@ -17,14 +17,14 @@ ID = ["U0A8AA05GMC","U0AS3UCTVKK","U0ANSBEJBC7","U0C5YJG8XM4"]
 HELP_ID = "F0CRG6AF00Z"
 MAIN_CHANNEL_ID = "C0CS8FW2UJC"
 BULLETIN_ID = "C0CKT7C6NTW"
-BOT_ID = "D0CRSRP125R"
+BOT_ID = app.client.auth_test()["user_id"]
 GREETING_WORDS = ["hi", "hii","elloo","elloooo","ellooo","hi <@{BOT_ID}>","hello","hello <@{BOT_ID}> ","hey","heyy","heyyy","heyyyy","heyyyyy","heyyyyyy","heyyyyyyy","heyyyyyyyy","heyyyyyyyyy"]
 MEOW_WORDS = ["meow :cat-heart: ", "meow", "meowww", ":cat-heart: meowwww", "meow :cat-heart: meow", ":cat-heart: meow meoww", "meow meowww :cat-heart:","meoww","meowwwww","meoww <@{BOT_ID}>","meowww <@{BOT_ID}>","meowwwww <@{BOT_ID}>"]
 GM_WORDS = ["good morning","gmm","gmmm","gm","good morning <@{BOT_ID}>"]
 GN_WORDS = ["gn","gnnn","gnn","good night","good night <@{BOT_ID}>"]
 HELP_WORDS = ["help", "help me", "need help", "anyone help", "support","how many "]
 BAD_WORDS = ["wtf","fu_k","fuck","f_ck","f_u_c_k","fucking","bitch","asshole","wf"]
-OK_WORDS = ["OK","OKKK","OKO","ok","okk","oko","ookk","okay","okkk","okkkk","okkkkk","okkkkkk","okkkkkkk","okkkkkkkk","Okieeee","okieee","okiee","okie","okiee <@{BOT_ID}>","okie <@{BOT_ID}>"]
+OK_WORDS = ["ok","okk","oko","ookk","okay","okkk","okkkk","okkkkk","okkkkkk","okkkkkkk","okkkkkkkk","okieeee","okieee","okiee","okie","okiee <@{BOT_ID}>","okie <@{BOT_ID}>"]
 THANKS_WORDS = ["thanks","thank you","thankyou","thank u","thank u so much","thank you so much","thanks a lot","thanks alot", "tk","ty" ]
 GOODBYE_WORDS = ["bye","goodbye","see you","see ya","see u","see you later","see ya later","see u later","bye bye",]
 THANKS_REACTION= ["cat-heart","hedgehog-love","smirky","heart", "cat-music","blob_bounce", "cat-sip","cat_blob", "cat-wave","cat-woah"]
@@ -42,6 +42,19 @@ def reply_limit(user, thread):
     THREAD_REPLY_COUNT[key] = count + 1
     return True
 
+def add_random_reaction(channel, ts, reaction_list):
+    emojis = reaction_list.copy()
+    random.shuffle(emojis)
+    for emoji in emojis:
+        try:
+            app.client.reactions_add(channel=channel, timestamp=ts, name=emoji)
+            break
+        except SlackApiError as error:
+            print(f"EMOJI SKIPPED ({emoji}):", error.response["error"])
+            continue 
+
+
+
 
 #mention 
 @app.event("message")
@@ -52,9 +65,9 @@ def on_message(event, say):
 
     text = event.get("text", "")
     lcase = text.lower().strip()
-    clean_text = re.sub(r"[^\w\s]"," ", lcase).strip()
+    bot_tag = lcase.replace(f"<@{BOT_ID.lower()}>", "").strip()
+    clean_text = re.sub(r"[^\w\s]", " ", bot_tag).strip()
     x = clean_text.split()
-
     user = event.get("user")
     thread = event.get("thread_ts") or event.get("ts")
 
@@ -70,38 +83,6 @@ def on_message(event, say):
         )
         return
 
-    # yes and no 
-    x = clean_text.split()
-    if any(word in x for word in YES_WORDS):
-        print("YES", clean_text)
-        try:
-            response = app.client.reactions_add(
-                channel=event.get("channel"),
-                timestamp=event.get("ts"),
-                name="yesyes"
-            )
-            print("YES REACTION:", response)
-
-        except SlackApiError as error:
-            print("YES ERROR:", error.response.data)
-
-    if any(word in x for word in NO_WORDS):
-        print("NO", clean_text)
-    
-        try:
-            response = app.client.reactions_add(
-                channel=event.get("channel"),
-                timestamp=event.get("ts"),
-            name="no-no"
-            )
-            print("NO REACTION:", response)
-
-        except SlackApiError as error:
-            print("NO ERROR:", error.response.data)
-
-    if any(word in x for word in YES_WORDS + NO_WORDS):
-        return
-        
     # Mention
     if any(f"<@{uid}>" in text for uid in ID):
         say(
@@ -174,24 +155,42 @@ def on_message(event, say):
     
     #thanks
     if any(re.search(r"\b" + re.escape(word) + r"\b", clean_text) for word in THANKS_WORDS):
+        add_random_reaction(
+            event.get("channel"), 
+            event.get("ts"), 
+            THANKS_REACTION)
+        return
+    
+    #goodbye 
+    if any(re.search(r"\b" + re.escape(word) + r"\b", clean_text) for word in GOODBYE_WORDS):
+        add_random_reaction(
+            event.get("channel"),
+            event.get("ts"),
+            GOODBYE_REACTION
+        )
+        return
+
+
+    # yes and no
+    if any(word in x for word in YES_WORDS):
         try:
             app.client.reactions_add(
                 channel=event.get("channel"),
                 timestamp=event.get("ts"),
-                name=random.choice(THANKS_REACTION)
+                name="yesyes"
             )
         except SlackApiError as error:
-            print("THANKS ERROR:", error.response.data)
-        return 
+            print("YES ERROR:", error.response["error"])
 
-    #goodbye 
-    if any(re.search(r"\b" + re.escape(word) + r"\b", clean_text) for word in GOODBYE_WORDS):
-        app.client.reactions_add(
-            channel=event.get("channel"),
-            timestamp=event.get("ts"),
-            name=random.choice(GOODBYE_REACTION)
-        )
-        return
+    if any(word in x for word in NO_WORDS):
+        try:
+            app.client.reactions_add(
+                channel=event.get("channel"),
+                timestamp=event.get("ts"),
+                name="no-no"
+            )
+        except SlackApiError as error:
+            print("NO ERROR:", error.response["error"])
 
 
 # Welcome new members
@@ -205,7 +204,7 @@ def welcome_new_member(event, say):
         return
 
     say(
-        text=(f":yayayayayay::yayayayayay::yayayayayay: :cat-heart: welcome to CHANNEL <@{user}> :cat-heart: if you have any doubts or need help, feel free to ask  Let's make this community awesome! :cat-heart::yayayayayay: :yayAYAYAYAY: :yayAYAYAYAY:"
+        text=(f":yayayayayay::yayayayayay::yayayayayay: :cat-heart: welcome to <#{channel}> <@{user}> :cat-heart: if you have any doubts or need help, feel free to ask  Let's make this community awesome! :cat-heart::yayayayayay: :yayAYAYAYAY: :yayAYAYAYAY:"
         ),
         channel=channel
     )
