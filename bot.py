@@ -138,29 +138,29 @@ def on_message(event, say):
             timestamp=event.get("ts"),
             name="oke"
         )
-        #print("OK")
+        return
 
 
     # yes and no 
-        if any(word in clean_text.split() for word in YES_WORDS):
-            app.client.reactions_add(
-                channel=event.get("channel"),
-                timestamp=event.get("ts"),
-                name="yesyes"
-            )
-            return
+    if any(word in clean_text.split() for word in YES_WORDS):
+        app.client.reactions_add(
+            channel=event.get("channel"),
+            timestamp=event.get("ts"),
+            name="yesyes"
+        )
+        return
     
     
-        if any(word in clean_text.split() for word in NO_WORDS):
-            print("NO")
+    if any(word in clean_text.split() for word in NO_WORDS):
+        print("NO")
             
-            response = app.client.reactions_add(
-                channel=event.get("channel"),
-                timestamp=event.get("ts"),
-                name="no-no"
-            )
-            print("nono", response)
-            return
+        response = app.client.reactions_add(
+            channel=event.get("channel"),
+            timestamp=event.get("ts"),
+            name="no-no"
+        )
+        print("nono", response)
+        return
 
     
     #thanks
