@@ -7,7 +7,7 @@ from slack_bolt import App
 from slack_bolt.adapter.socket_mode import SocketModeHandler
 from datetime import datetime, timedelta , timezone
 from zoneinfo import ZoneInfo
-
+from slack_sdk.errors import SlackApiError
 
 load_dotenv()
 
@@ -74,23 +74,30 @@ def on_message(event, say):
     x = clean_text.split()
     if any(word in x for word in YES_WORDS):
         print("YES", clean_text)
+        try:
+            response = app.client.reactions_add(
+                channel=event.get("channel"),
+                timestamp=event.get("ts"),
+                name="yesyes"
+            )
+            print("YES REACTION:", response)
 
-        response = app.client.reactions_add(
-            channel=event.get("channel"),
-            timestamp=event.get("ts"),
-            name="yesyes"
-        )
-        print("YES REACTION:", response)
+        except SlackApiError as error:
+            print("YES ERROR:", error.response.data)
 
     if any(word in x for word in NO_WORDS):
         print("NO", clean_text)
-
-        response = app.client.reactions_add(
-            channel=event.get("channel"),
-            timestamp=event.get("ts"),
+    
+        try:
+            response = app.client.reactions_add(
+                channel=event.get("channel"),
+                timestamp=event.get("ts"),
             name="no-no"
-        )
-        print("NO REACTION:", response)
+            )
+            print("NO REACTION:", response)
+
+        except SlackApiError as error:
+            print("NO ERROR:", error.response.data)
 
     if any(word in x for word in YES_WORDS + NO_WORDS):
         return
@@ -167,12 +174,14 @@ def on_message(event, say):
     
     #thanks
     if any(re.search(r"\b" + re.escape(word) + r"\b", clean_text) for word in THANKS_WORDS):
-        
-        app.client.reactions_add(
-            channel=event.get("channel"),
-            timestamp=event.get("ts"),
-            name=random.choice(THANKS_REACTION)
-        )
+        try:
+            app.client.reactions_add(
+                channel=event.get("channel"),
+                timestamp=event.get("ts"),
+                name=random.choice(THANKS_REACTION)
+            )
+        except SlackApiError as error:
+            print("THANKS ERROR:", error.response.data)
         return 
 
     #goodbye 
