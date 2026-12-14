@@ -147,7 +147,7 @@ def welcome_new_member(event, say):
 
     say(
         #text=(f":yayayayayay::yayayayayay::yayayayayay: :cat-heart: welcome to meghaclub! <@{user}> :cat-heart: if you have any doubts or need help, feel free to " #ask in <#{HELP_ID}>. Let's make this community awesome! :cat-heart::yayayayayay: :yayayayayay::yayayayayay:"
-        text=(f":yayayayayay::yayayayayay::yayayayayay: :cat-heart: welcome to meghaclub! <@{user}> :cat-heart: if you have any doubts or need help, feel free to ask  Let's make this community awesome! :cat-heart::yayayayayay: :yayAYAYAYAY: :yayAYAYAYAY:"
+        text=(f":yayayayayay::yayayayayay::yayayayayay: :cat-heart: welcome to CHANNEL <@{user}> :cat-heart: if you have any doubts or need help, feel free to ask  Let's make this community awesome! :cat-heart::yayayayayay: :yayAYAYAYAY: :yayAYAYAYAY:"
         ),
         channel=channel
     )
