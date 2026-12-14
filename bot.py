@@ -170,11 +170,14 @@ def on_message(event, say):
 
 
     if clean_text == "no":
-        app.client.reactions_add(
+        print("NO")
+        
+        response = app.client.reactions_add(
             channel=event.get("channel"),
             timestamp=event.get("ts"),
             name="no-no"
         )
+        print("nono", response)
         return
     return
 
