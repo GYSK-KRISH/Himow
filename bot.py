@@ -5,6 +5,8 @@ import time
 from dotenv import load_dotenv
 from slack_bolt import App
 from slack_bolt.adapter.socket_mode import SocketModeHandler
+from datetime import datetime, timedelta , timezone
+from zoneinfo import ZoneInfo
 
 
 
@@ -23,7 +25,11 @@ GM_WORDS = ["good morning","gmm","gmmm","gm","good morning <@{BOT_ID}>"]
 GN_WORDS = ["gn","gnnn","gnn","good night","good night <@{BOT_ID}>"]
 HELP_WORDS = ["help", "help me", "need help", "anyone help", "support","how many "]
 BAD_WORDS = ["wtf","fu_k","fuck","f_ck","f_u_c_k","fucking","bitch","asshole","wf"]
-OK_WORDS = ["OK","OKKK","OKO","ok","okk","okay","okkk","okkkk","okkkkk","okkkkkk","okkkkkkk","okkkkkkkk"]
+OK_WORDS = ["OK","OKKK","OKO","ok","okk","oko","ookk","okay","okkk","okkkk","okkkkk","okkkkkk","okkkkkkk","okkkkkkkk","Okieeee","okieee","okiee","okie","okiee <@{BOT_ID}>","okie <@{BOT_ID}>"]
+THANKS_WORDS = ["thanks","thank you","thankyou","thank u","thank u so much","thank you so much","thanks a lot","thanks alot", "tk","ty", ":cat-heart:" , ]
+GOODBYE_WORDS = ["bye","goodbye","see you","see ya","see u","see you later","see ya later","see u later","bye bye","bye bye <@{BOT_ID}>","goodbye <@{BOT_ID}>","see you <@{BOT_ID}>","see ya <@{BOT_ID}>","see u <@{BOT_ID}>","see you later <@{BOT_ID}>","see ya later <@{BOT_ID}>","see u later <@{BOT_ID}>",]
+THANKS_REACTION= [":cat-heart: ","heart ", ":cat-music: ",":blob_bounce:", ":cat-sip:",":cat_blob: ", ":cat-wave:",":cat-woah:"]
+GOODBYE_REACTION =[ ":cat-heart: " , ":cat-wave:" ,":cat_blob: ",":byee: ",":anya-sad:"," :agahi:"," :lulu-jumping-on-the-bed:"," :an2:"]
 
 THREAD_REPLY_COUNT = {}
 
@@ -124,16 +130,36 @@ def on_message(event, say):
 
     # ok
     if any(word in clean_text.split()for word in OK_WORDS):
-        print("1")
+        #print("1")
 
         app.client.reactions_add(
             channel=event.get("channel"),
             timestamp=event.get("ts"),
             name="oke"
         )
-        print("OK")
-    
+        #print("OK")
+
+    #thanks
+    if any(word in clean_text.split()for word in THANKS_WORDS):
+        
+        app.client.reaction_add(
+            channel=event.get("channel"),
+            timestape=event.get("ts"),
+            name=random.choice(THANKS_REACTION)
+        )
+        return 
+
+    #goodbye 
+    if any (word in clean_text.split() for word in GOODBYE_WORDS):
+
+        app.client.reaction_add(
+            channel=event.get("channel"),
+            timestape=event.get("ts"),
+            name=random.choice(GOODBYE_REACTION)
+        )
+        return
     return
+
 
 # Welcome new members
 @app.event("member_joined_channel")
