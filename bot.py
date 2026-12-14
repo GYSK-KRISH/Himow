@@ -9,7 +9,6 @@ from datetime import datetime, timedelta , timezone
 from zoneinfo import ZoneInfo
 
 
-
 load_dotenv()
 
 app = App(token=os.environ.get("SLACK_BOT_TOKEN"))
@@ -26,10 +25,10 @@ GN_WORDS = ["gn","gnnn","gnn","good night","good night <@{BOT_ID}>"]
 HELP_WORDS = ["help", "help me", "need help", "anyone help", "support","how many "]
 BAD_WORDS = ["wtf","fu_k","fuck","f_ck","f_u_c_k","fucking","bitch","asshole","wf"]
 OK_WORDS = ["OK","OKKK","OKO","ok","okk","oko","ookk","okay","okkk","okkkk","okkkkk","okkkkkk","okkkkkkk","okkkkkkkk","Okieeee","okieee","okiee","okie","okiee <@{BOT_ID}>","okie <@{BOT_ID}>"]
-THANKS_WORDS = ["thanks","thank you","thankyou","thank u","thank u so much","thank you so much","thanks a lot","thanks alot", "tk","ty", ":cat-heart:" , ]
-GOODBYE_WORDS = ["bye","goodbye","see you","see ya","see u","see you later","see ya later","see u later","bye bye","bye bye <@{BOT_ID}>","goodbye <@{BOT_ID}>","see you <@{BOT_ID}>","see ya <@{BOT_ID}>","see u <@{BOT_ID}>","see you later <@{BOT_ID}>","see ya later <@{BOT_ID}>","see u later <@{BOT_ID}>",]
+THANKS_WORDS = ["thanks","thank you","thankyou","thank u","thank u so much","thank you so much","thanks a lot","thanks alot", "tk","ty" ]
+GOODBYE_WORDS = ["bye","goodbye","see you","see ya","see u","see you later","see ya later","see u later","bye bye",]
 THANKS_REACTION= ["cat-heart","hedgehog-love","smirky","heart", "cat-music","blob_bounce", "cat-sip","cat_blob", "cat-wave","cat-woah"]
-GOODBYE_REACTION = [ "cat-heart", "hedgehog-love ", "cat-wave" ,"cat_blob","byee","anya-sad","agahi","lulu-jumping-on-the-bed"," an2","uuh"]
+GOODBYE_REACTION = [ "cat-heart", "hedgehog-love", "cat-wave" ,"cat_blob","byee","anya-sad","agahi","lulu-jumping-on-the-bed","an2","uuh"]
 YES_WORDS = ["yes","yess","yep","yea","yeah","yup","ye","ya","yah"]
 NO_WORDS = ["no","nope","nah","nay","nuh","noo","nooo","noooo"]
 THREAD_REPLY_COUNT = {}
