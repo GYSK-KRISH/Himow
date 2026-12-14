@@ -142,23 +142,25 @@ def on_message(event, say):
 
     # yes and no 
     if any(word in clean_text.split() for word in YES_WORDS):
-        app.client.reactions_add(
+        print("YES", clean_text)
+
+        response = app.client.reactions_add(
             channel=event.get("channel"),
             timestamp=event.get("ts"),
             name="yesyes"
         )
+        print("YES REACTION:", response)
         return
-    
-    
+
     if any(word in clean_text.split() for word in NO_WORDS):
-        print("NO")
-            
+        print("NO", clean_text)
+
         response = app.client.reactions_add(
             channel=event.get("channel"),
             timestamp=event.get("ts"),
             name="no-no"
         )
-        print("nono", response)
+        print("NO REACTION:", response)
         return
 
     
