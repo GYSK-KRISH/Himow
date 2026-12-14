@@ -52,7 +52,8 @@ def on_message(event, say):
 
     text = event.get("text", "")
     lcase = text.lower().strip()
-    clean_text = re.sub(r"[^\w\s]", "", lcase).strip()
+    clean_text = re.sub(r"[^\w\s]"," ", lcase).strip()
+    x = clean_text.split()
 
     user = event.get("user")
     thread = event.get("thread_ts") or event.get("ts")
@@ -69,6 +70,31 @@ def on_message(event, say):
         )
         return
 
+    # yes and no 
+    x = clean_text.split()
+    if any(word in x for word in YES_WORDS):
+        print("YES", clean_text)
+
+        response = app.client.reactions_add(
+            channel=event.get("channel"),
+            timestamp=event.get("ts"),
+            name="yesyes"
+        )
+        print("YES REACTION:", response)
+
+    if any(word in x for word in NO_WORDS):
+        print("NO", clean_text)
+
+        response = app.client.reactions_add(
+            channel=event.get("channel"),
+            timestamp=event.get("ts"),
+            name="no-no"
+        )
+        print("NO REACTION:", response)
+
+    if any(word in x for word in YES_WORDS + NO_WORDS):
+        return
+        
     # Mention
     if any(f"<@{uid}>" in text for uid in ID):
         say(
@@ -138,31 +164,6 @@ def on_message(event, say):
             name="oke"
         )
         return
-
-
-    # yes and no 
-    if any(word in clean_text.split() for word in YES_WORDS):
-        print("YES", clean_text)
-
-        response = app.client.reactions_add(
-            channel=event.get("channel"),
-            timestamp=event.get("ts"),
-            name="yesyes"
-        )
-        print("YES REACTION:", response)
-        return
-
-    if any(word in clean_text.split() for word in NO_WORDS):
-        print("NO", clean_text)
-
-        response = app.client.reactions_add(
-            channel=event.get("channel"),
-            timestamp=event.get("ts"),
-            name="no-no"
-        )
-        print("NO REACTION:", response)
-        return
-
     
     #thanks
     if any(re.search(r"\b" + re.escape(word) + r"\b", clean_text) for word in THANKS_WORDS):
@@ -183,9 +184,6 @@ def on_message(event, say):
         )
         return
 
-    
-    return
-
 
 # Welcome new members
 @app.event("member_joined_channel")
@@ -198,7 +196,6 @@ def welcome_new_member(event, say):
         return
 
     say(
-        #text=(f":yayayayayay::yayayayayay::yayayayayay: :cat-heart: welcome to meghaclub! <@{user}> :cat-heart: if you have any doubts or need help, feel free to " #ask in <#{HELP_ID}>. Let's make this community awesome! :cat-heart::yayayayayay: :yayayayayay::yayayayayay:"
         text=(f":yayayayayay::yayayayayay::yayayayayay: :cat-heart: welcome to CHANNEL <@{user}> :cat-heart: if you have any doubts or need help, feel free to ask  Let's make this community awesome! :cat-heart::yayayayayay: :yayAYAYAYAY: :yayAYAYAYAY:"
         ),
         channel=channel
