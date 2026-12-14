@@ -29,8 +29,9 @@ OK_WORDS = ["OK","OKKK","OKO","ok","okk","oko","ookk","okay","okkk","okkkk","okk
 THANKS_WORDS = ["thanks","thank you","thankyou","thank u","thank u so much","thank you so much","thanks a lot","thanks alot", "tk","ty", ":cat-heart:" , ]
 GOODBYE_WORDS = ["bye","goodbye","see you","see ya","see u","see you later","see ya later","see u later","bye bye","bye bye <@{BOT_ID}>","goodbye <@{BOT_ID}>","see you <@{BOT_ID}>","see ya <@{BOT_ID}>","see u <@{BOT_ID}>","see you later <@{BOT_ID}>","see ya later <@{BOT_ID}>","see u later <@{BOT_ID}>",]
 THANKS_REACTION= ["cat-heart","hedgehog-love","smirky","heart", "cat-music","blob_bounce", "cat-sip","cat_blob", "cat-wave","cat-woah"]
-GOODBYE_REACTION =[ "cat-heart", "hedgehog-love ", "cat-wave" ,"cat_blob","byee","anya-sad","agahi","lulu-jumping-on-the-bed"," an2","uuh"] 
-
+GOODBYE_REACTION = [ "cat-heart", "hedgehog-love ", "cat-wave" ,"cat_blob","byee","anya-sad","agahi","lulu-jumping-on-the-bed"," an2","uuh"]
+YES_WORDS = ["yes","yess","yep","yea","yeah","yup","ye","ya","yah"]
+NO_WORDS = ["no","nope","nah","nay","nuh","noo","nooo","noooo"]
 THREAD_REPLY_COUNT = {}
 
 def reply_limit(user, thread):
@@ -129,7 +130,7 @@ def on_message(event, say):
         return
 
     # ok
-    if any(word in clean_text.split()for word in OK_WORDS):
+    if any(word in clean_text.split() for word in OK_WORDS):
         #print("1")
 
         app.client.reactions_add(
@@ -139,8 +140,31 @@ def on_message(event, say):
         )
         #print("OK")
 
+
+    # yes and no 
+        if any(word in clean_text.split() for word in YES_WORDS):
+            app.client.reactions_add(
+                channel=event.get("channel"),
+                timestamp=event.get("ts"),
+                name="yesyes"
+            )
+            return
+    
+    
+        if any(word in clean_text.split() for word in NO_WORDS):
+            print("NO")
+            
+            response = app.client.reactions_add(
+                channel=event.get("channel"),
+                timestamp=event.get("ts"),
+                name="no-no"
+            )
+            print("nono", response)
+            return
+
+    
     #thanks
-    if any(word in clean_text.split()for word in THANKS_WORDS):
+    if any(re.search(r"\b" + re.escape(word) + r"\b", clean_text) for word in THANKS_WORDS):
         
         app.client.reactions_add(
             channel=event.get("channel"),
@@ -150,8 +174,7 @@ def on_message(event, say):
         return 
 
     #goodbye 
-    if any (word in clean_text.split() for word in GOODBYE_WORDS):
-
+    if any(re.search(r"\b" + re.escape(word) + r"\b", clean_text) for word in GOODBYE_WORDS):
         app.client.reactions_add(
             channel=event.get("channel"),
             timestamp=event.get("ts"),
@@ -159,26 +182,7 @@ def on_message(event, say):
         )
         return
 
-    # yes and no 
-    if clean_text == "yes":
-        app.client.reactions_add(
-            channel=event.get("channel"),
-            timestamp=event.get("ts"),
-            name="yesyes"
-        )
-        return
-
-
-    if clean_text == "no":
-        print("NO")
-        
-        response = app.client.reactions_add(
-            channel=event.get("channel"),
-            timestamp=event.get("ts"),
-            name="no-no"
-        )
-        print("nono", response)
-        return
+    
     return
 
 
