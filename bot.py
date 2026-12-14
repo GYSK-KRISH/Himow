@@ -28,8 +28,8 @@ BAD_WORDS = ["wtf","fu_k","fuck","f_ck","f_u_c_k","fucking","bitch","asshole","w
 OK_WORDS = ["OK","OKKK","OKO","ok","okk","oko","ookk","okay","okkk","okkkk","okkkkk","okkkkkk","okkkkkkk","okkkkkkkk","Okieeee","okieee","okiee","okie","okiee <@{BOT_ID}>","okie <@{BOT_ID}>"]
 THANKS_WORDS = ["thanks","thank you","thankyou","thank u","thank u so much","thank you so much","thanks a lot","thanks alot", "tk","ty", ":cat-heart:" , ]
 GOODBYE_WORDS = ["bye","goodbye","see you","see ya","see u","see you later","see ya later","see u later","bye bye","bye bye <@{BOT_ID}>","goodbye <@{BOT_ID}>","see you <@{BOT_ID}>","see ya <@{BOT_ID}>","see u <@{BOT_ID}>","see you later <@{BOT_ID}>","see ya later <@{BOT_ID}>","see u later <@{BOT_ID}>",]
-THANKS_REACTION= [":cat-heart: ",":hedgehog-love: ",":smirky:","heart ", ":cat-music: ",":blob_bounce:", ":cat-sip:",":cat_blob: ", ":cat-wave:",":cat-woah:"]
-GOODBYE_REACTION =[ ":cat-heart: " ":hedgehog-love: ", ":cat-wave:" ,":cat_blob: ",":byee: ",":anya-sad:"," :agahi:"," :lulu-jumping-on-the-bed:"," :an2:",":uuh:"] 
+THANKS_REACTION= ["cat-heart ","hedgehog-love","smirky","heart ", "cat-music","blob_bounce", "cat-sip","cat_blob", "cat-wave","cat-woah"]
+GOODBYE_REACTION =[ "cat-heart" "hedgehog-love ", "cat-wave" ,"cat_blob ","byee","anya-sad","agahi","lulu-jumping-on-the-bed"," an2","uuh"] 
 
 THREAD_REPLY_COUNT = {}
 
@@ -160,16 +160,16 @@ def on_message(event, say):
         return
 
     # yes and no 
-    if clean_text in "yes":
+    if clean_text == "yes":
         app.client.reactions_add(
             channel=event.get("channel"),
             timestamp=event.get("ts"),
             name="yesyes"
         )
         return
-                
 
-    if clean_text in "yes":
+
+    if clean_text == "no":
         app.client.reactions_add(
             channel=event.get("channel"),
             timestamp=event.get("ts"),
