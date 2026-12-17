@@ -31,6 +31,9 @@ THANKS_REACTION= ["cat-heart","hedgehog-love","smirky","heart", "cat-music","blo
 GOODBYE_REACTION = [ "cat-heart", "hedgehog-love", "cat-wave" ,"cat_blob","byee","anya-sad","agahi","lulu-jumping-on-the-bed","an2","uuh"]
 YES_WORDS = ["yes","yess","yep","yea","yeah","yup","ye","ya","yah"]
 NO_WORDS = ["no","nope","nah","nay","nuh","noo","nooo","noooo"]
+CHRISTMAS_WORDS = ["christmas","merry christmas","happy christmas"]
+CHRISTMAS_REACTION =[ "evergreen_tree","christmassy","christmas-cat","christmasparrot" , "advent-hat" , "advent-mint","advent-tree","advent-snowman","advent-cookie","advent-bow","advent-gift"]
+
 THREAD_REPLY_COUNT = {}
 
 def reply_limit(user, thread):
@@ -170,6 +173,14 @@ def on_message(event, say):
         )
         return
 
+    #christmas
+    if any(re.search(r"\b" + re.escape(word) + r"\b", clean_text) for word in CHRISTMAS_WORDS):
+        add_random_reaction(
+            event.get("channel"),
+            event.get("ts"),
+            CHRISTMAS_REACTION
+        )
+        return
 
     # yes and no
     if any(word in x for word in YES_WORDS):
