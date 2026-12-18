@@ -8,6 +8,7 @@ from slack_bolt.adapter.socket_mode import SocketModeHandler
 from datetime import datetime, timedelta , timezone
 from zoneinfo import ZoneInfo
 from slack_sdk.errors import SlackApiError
+from hackatime import get_hackatime_leaderboard
 
 load_dotenv()
 
@@ -73,6 +74,18 @@ def on_message(event, say):
     x = clean_text.split()
     user = event.get("user")
     thread = event.get("thread_ts") or event.get("ts")
+
+
+#hackatime
+    if clean_text == "top":
+        leaderboard = get_hackatime_leaderboard()
+
+        say(
+            text=leaderboard,
+            thread_ts=thread
+        )
+        return
+
 
     ##if not reply_limit(user, thread):
     ##    return
