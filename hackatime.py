@@ -1,4 +1,4 @@
-import http.client
+# import http.client
 import requests
 
 '''
@@ -13,7 +13,7 @@ print(response.text)
 
 
 '''
-def get_hackatime_leaderbord():
+def get_hackatime_leaderboard():
 
     url = "https://hackatime.hackclub.com/api/v1/leaderboard/daily"
     
