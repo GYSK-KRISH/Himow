@@ -34,6 +34,7 @@ YES_WORDS = ["yes","yess","yep","yea","yeah","yup","ye","ya","yah"]
 NO_WORDS = ["no","nope","nah","nay","nuh","noo","nooo","noooo"]
 CHRISTMAS_WORDS = ["christmas","merry christmas","happy christmas"]
 CHRISTMAS_REACTION =[ "evergreen_tree","christmassy","christmas-cat","christmasparrot" , "advent-hat" , "advent-mint","advent-tree","advent-snowman","advent-cookie","advent-bow","advent-gift"]
+LEADERBOARD_WORDS = []
 
 THREAD_REPLY_COUNT = {}
 
@@ -83,6 +84,13 @@ def on_message(event, say):
         say(
             text=leaderboard,
             thread_ts=thread
+        )
+
+    if clean_text == "leaderboard":
+        app.client.reactions_add(
+            channel=event.get("channel"),
+            timestamp=event.get("ts"),
+            name=":wowsers:"
         )
         return
 

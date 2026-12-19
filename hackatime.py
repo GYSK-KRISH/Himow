@@ -16,7 +16,7 @@ def get_hackatime_leaderboard():
             print("DATA:", data.keys())
             
             people = data.get("entries", [])
-            
+
             message = "Hackatime Leaderboard TOP 10:"
 
             if len(people) == 0:
@@ -78,7 +78,7 @@ def get_top_user_ranking():
         reverse=True
     )
 
-    message = "TOP 5 code meowwww:"
+    message = ":yayayayayay::cat-wave:  TOP 5 code meowwwwers :yayayayayay::cat-wave: :\n"
     
     for rank, person in enumerate(leaderboard[0:5], start=1):
         username = person["username"]
@@ -87,7 +87,8 @@ def get_top_user_ranking():
         hours = seconds // 3600
         minutes = (seconds % 3600) // 60
         
-        message += f"meowww :cat-heart: hi {username} your are rank!!!:{rank} Time: {hours}h {minutes}min"
+        message += f"{rank}. {username} \n"
+        message += f"  :cat-woah:  Time: {hours}h {minutes}min :cat-woah: \n "
 
     if len(leaderboard) == 0:
         message += "No data"
