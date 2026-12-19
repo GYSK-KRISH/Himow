@@ -1,7 +1,7 @@
 # import http.client
 import requests
 
-USERNAME = ["GYSK-KRISH", "AkshatPaji","solstar.ansh","Tung Tung Tung Sahir","elinapande08","Jolly Sunshine and Rainbows","Jollycar","Hesitant"]
+USERNAME = ["GYSK-KRISH", "AkshatPaji","solstar.ansh","Tung Tung Tung Sahir","elinapande08","Jolly Sunshine and Rainbows","hiiii","Hesitant"]
 
 def get_hackatime_leaderboard():
 
