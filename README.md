@@ -12,17 +12,18 @@ https://hackclub.enterprise.slack.com/archives/C0CS2N7JKDJ
 
 ---
 # CHAT
-
-![alt text](assest/pic2.png) 
-![alt text](assest/pic3.png) 
-![alt text](assest/pic4.png) 
-![alt text](assest/pic5.png)
 ![alt text](assest/pic1.png)
-![alt text](assest/chat.png)
-
+![alt text](assest/pic5.png)
 
 ---
 
+# SETUP
+![alt text](assest/pic2.png) 
+![alt text](assest/pic3.png) 
+![alt text](assest/pic4.png) 
+
+
+---- 
 # SPECIAL THANKS
 
 A huge thanks to everyone who supported, spamming meow and helped  You all are amazing! <3

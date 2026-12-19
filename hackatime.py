@@ -1,47 +1,39 @@
 # import http.client
 import requests
 
-'''
-USERNAME = "GYSK-KRISH"
+USERNAME = ["GYSK-KRISH", "AkshatPaji","solstar.ansh","Tung Tung Tung Sahir","elinapande08","Jolly Sunshine and Rainbows","Jollycar","Hesitant"]
 
-url = f"https://hackatimehackclub.com/api/v1/users/{USERNAME}/stats"
-
-response = requests.get(url)
-print("STATUS" , response.status_code)
-print("RESPONSE" )
-print(response.text)
-
-
-'''
 def get_hackatime_leaderboard():
 
     url = "https://hackatime.hackclub.com/api/v1/leaderboard/daily"
     
     try:
         
-        response = requests.get(url)
+        response = requests.get(url , timeout=20)
 
-        if response.status_code == 100:
+        if response.status_code == 200:
             data =response.json()
-            people = data.get("people", [])
-
+            print("DATA:", data.keys())
+            
+            people = data.get("entries", [])
+            
             message = "Hackatime Leaderboard TOP 10:"
 
             if len(people) == 0:
-                message =+ "No data"
+                message += " No data"
 
             for person in people[0:10]:
                 rank = person.get("rank")
                 user = person.get("user")
                 username = user.get("username", "Unknown")
-                sec =person.get("seconds", 0)
+                sec = data.get("data", {}).get("total_seconds", 0)
                 hours= int(sec / 3600)
                 minutes = int((sec % 3600) / 60)
                 
                 
                 message += f"*MEOWW :cat-heart: hi {username} or {user} your are rank!!!:{rank} Time: {hours}h {minutes}min"
 
-                return message
+            return message
         else:
 
             return "try again later!!!!!!!"
@@ -54,5 +46,53 @@ def get_hackatime_leaderboard():
     except ValueError as error:
         print("JSON ERROR:", error)
         return "failed 2"
+
+
+def get_top_user_ranking():
+    leaderboard = []
+
+    for username in USERNAME:
+        url = f"https://hackatime.hackclub.com/api/v1/users/{username}/stats"
+
+        try:
+            response = requests.get(url, timeout=20)
+
+            if response.status_code == 200:
+                data = response.json()
+                sec = data.get("data", {}).get("total_seconds", 0)
+
+                leaderboard.append({
+                    "username": username,
+                    "sec" : int(sec)
+                })
+
+            else:
+                print(username," fail or private account")
+
+        except requests.exceptions.RequestException as error:
+            print("ERROR for", username, ":", error)
+
+    
+    leaderboard.sort(
+        key=lambda person: person["sec"],
+        reverse=True
+    )
+
+    message = "TOP 5 code meowwww:"
+    
+    for rank, person in enumerate(leaderboard[0:5], start=1):
+        username = person["username"]
         
+        seconds = person["sec"] 
+        hours = seconds // 3600
+        minutes = (seconds % 3600) // 60
         
+        message += f"meowww :cat-heart: hi {username} your are rank!!!:{rank} Time: {hours}h {minutes}min"
+
+    if len(leaderboard) == 0:
+        message += "No data"
+
+    return message
+
+if __name__ == "__main__":
+    print(get_top_user_ranking())
