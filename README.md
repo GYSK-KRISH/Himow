@@ -1,14 +1,29 @@
-# **Himow**
-> **Your friendly little cat who brings good vibes in hackmalyas** 
+# <div align="center">   **Himow**
+
+> **Your friendly little cat who brings good vibes in your group chat in slack** 
+
+
+
+>
+```
+BULIT IN : Python
+HOST AT : Hack Club Nest
+MADE FOR : SLACK
+```
+
+# Features
+
+- Welcome Messages
+- Friendly Replies
+- Message Reactions
+- hacktimer leaderbord
+
+
 
 ----
-# BOT TEST CHANNEL 
-
-https://hackclub.enterprise.slack.com/archives/C0CS2N7JKDJ
-
-----
-
-![alt text](assest/Himow.jpg)
+# <div align="center"> BOT TEST CHANNEL 
+COME TO SAY **MEOWW**
+[![alt text](assest/Himow.jpg)](https://hackclub.enterprise.slack.com/archives/C0CS2N7JKDJ)
 
 ---
 # CHAT
@@ -18,15 +33,29 @@ https://hackclub.enterprise.slack.com/archives/C0CS2N7JKDJ
 ---
 
 # SETUP
+- **GO INTO SLACK**
+- **MAKE YOUR CHANNEL OR USE PEREXITING CHANNEL WITH PERMISION OF THT CHANNEL MANGER**
+- **THEN TYPE  @himow**
+---
 ![alt text](assest/pic2.png) 
+
+---
+- **CLICK TO ADD THEM**
+---
 ![alt text](assest/pic3.png) 
+
+---
+- **HIMOW IS ADD IN YOUR CHANNEL**
+- **NOW YOU CAN MEOWWW**
+---
 ![alt text](assest/pic4.png) 
 
 
 ---- 
-# SPECIAL THANKS
+# <div align="center"> SPECIAL THANKS
 
-A huge thanks to everyone who supported, spamming meow and helped  You all are amazing! <3
+A huge thanks to everyone who supported, spamming meow and helped 
+You all are amazing! <3
 
 ```text
 @Ayush Sen — Thanks for bringing this little creature into #meghaclub
@@ -47,4 +76,4 @@ A huge thanks to everyone who supported, spamming meow and helped  You all are a
 @Tikakerckenaere — Thank you for showing so much love towards #himow
 ```
 
-**Thank you all for being part of this project**
+# <div align="center">**Thank you all for being part of this project**

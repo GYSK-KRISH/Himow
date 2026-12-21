@@ -1,3 +1,4 @@
+from curses.ascii import SO
 import os
 import random
 import re 
@@ -15,6 +16,7 @@ load_dotenv()
 app = App(token=os.environ.get("SLACK_BOT_TOKEN"))
 
 ID = ["U0A8AA05GMC","U0AS3UCTVKK","U0ANSBEJBC7","U0C5YJG8XM4","U0BQKQB35H7","U0BQ28AQERX"]
+SEPICAL_ID = "U01PJ08PR7S"
 HELP_ID = "F0CRG6AF00Z"
 MAIN_CHANNEL_ID = "C0CS8FW2UJC"
 BULLETIN_ID = "C0CKT7C6NTW"
@@ -34,7 +36,15 @@ YES_WORDS = ["yes","yess","yep","yea","yeah","yup","ye","ya","yah"]
 NO_WORDS = ["no","nope","nah","nay","nuh","noo","nooo","noooo"]
 CHRISTMAS_WORDS = ["christmas","merry christmas","happy christmas"]
 CHRISTMAS_REACTION =[ "evergreen_tree","christmassy","christmas-cat","christmasparrot" , "advent-hat" , "advent-mint","advent-tree","advent-snowman","advent-cookie","advent-bow","advent-gift"]
-LEADERBOARD_WORDS = []
+HIMOW_WORDS = ["who are you" , "what can u do ", "what can you do", "himow", "himoww","who wre u",]
+HIMOW_REACTION = ["cat-heart","cat-wave","cat-woah","cat-music","cat-sip","cat_blob","kitty-dance"]
+HIMOW_REPLY = ["I am HIMOW CAT :cat-heart" , "I am HIMOW cat i like meowwww to much :cat-heart:"]
+SORRY_WORD = ["soory" ,"im so sorry" ,"idk", "idont know", "i dont know"]
+SORRY_REACTION=["thumbsup-dino","christmassy","kitty-shrug","kitty-dab"]
+SORRY_REPLY=["no problem :sob-wx:","its okay","nw :sob-wx:","no worries","no no dw :sob-wx:", "dw","dont worry about it","its alright","its ok","its no problem","its all good"]
+SHUTUP_WORDS = ["stop","stopp","stooop","keep quiet","shut up","shutup","stay away","leave me alone","dont talk to me","dont pinned me","dont ping me","dont ping me again"]
+SHUTUP_REACTION = ["heavysob","cryign" ,"cry-wx","cryin-anim","cry-wx-67","hu-cry","pls","ok-cry","cryign-ethmarks","ghost-cryin-anim","sobloud_cry", "godot-cry", "pepo-cry", "pig-cry"]
+LEADERBOARD_WORDS = ["top","leaderboard","top users","top user","top 5", "hackatime"]
 
 THREAD_REPLY_COUNT = {}
 
@@ -77,8 +87,22 @@ def on_message(event, say):
     thread = event.get("thread_ts") or event.get("ts")
 
 
+#sepecial mention
+    if any (f"<@{uid}>" in text for uid in ID):
+        say(
+            text=f"MEOWWWWW :cat-heart I am going to meet soon with <@{user}> and you know all him as SANTA :santa: :cat-heart:  ",
+            thread_ts=thread
+        ) 
+
+        app.client.reactions_add(
+                    channel=event.get("channel"),
+                    timestamp=event.get("ts"),
+                    name=""
+                )
+        return
+
 #hackatime
-    if clean_text == "leaderboard":
+    if clean_text in LEADERBOARD_WORDS:
         leaderboard = get_top_user_ranking()
 
         say(
@@ -86,7 +110,7 @@ def on_message(event, say):
             thread_ts=thread
         )
 
-    if clean_text == "leaderboard":
+    if clean_text in LEADERBOARD_WORDS:
         app.client.reactions_add(
             channel=event.get("channel"),
             timestamp=event.get("ts"),
@@ -124,7 +148,7 @@ def on_message(event, say):
     # Greeting
     if clean_text in GREETING_WORDS:
         say(
-            text=f"MEOWWW :cat-heart: Hello <@{user}>! Welcome to meghaclub! ",
+            text=f"MEOWWW :cat-heart: Hello <@{user}>! Welcome to <@{MAIN_CHANNEL_ID}>!!  I am HIMOW CAT you want to pet me then say meowww",
             thread_ts=thread
         )
         return
@@ -149,7 +173,7 @@ def on_message(event, say):
     if any(word in lcase for word in HELP_WORDS):
         say(
             #text=f"MEOWWW :cat-heart: <@{user}> Need help then ask in <#{HELP_ID}> if not need any help then you can cat meowww :cat-heart: ",
-            text=f"MEOWWW :cat-heart: <@{user}> Need help then ask in <#{HELP_ID}>  if not need any help then you can cat meowww :cat-heart: ",
+            text=f"MEOWWW :cat-heart: <@{user}> if you meowww :cat-heart: someone help u ",
             thread_ts=thread
         )
         return
@@ -183,7 +207,13 @@ def on_message(event, say):
             event.get("channel"), 
             event.get("ts"), 
             THANKS_REACTION)
-        return
+
+    if clean_text in (THANKS_WORDS) + (HIMOW_WORDS):
+            say(
+                text=f"MEOWWW :cat-heart: my ple ",
+                thread_ts=thread
+            )
+            return
     
     #goodbye 
     if any(re.search(r"\b" + re.escape(word) + r"\b", clean_text) for word in GOODBYE_WORDS):
@@ -203,6 +233,40 @@ def on_message(event, say):
         )
         return
 
+
+    #himow
+    if any(re.search(r"\b" + re.escape(word) + r"\b", clean_text) for word in HIMOW_WORDS):
+        add_random_reaction(
+            event.get("channel"),
+            event.get("ts"),
+            HIMOW_REACTION
+        )
+        say(
+            text=f"MEOWWW :cat-heart: <@{user}> I am HIMOW CAT :cat-heart: ",
+            thread_ts=thread
+        )
+
+    #sorry
+    if any(re.search(r"\b" + re.escape(word) + r"\b", clean_text) for word in SORRY_WORD):
+        add_random_reaction(
+            event.get("channel"),
+            event.get("ts"),
+            SORRY_REACTION
+        )
+        say(
+            text=f"MEOWWW :cat-heart: <@{user}> {random.choice(SORRY_REPLY)}",
+            thread_ts=thread
+        )
+        return
+
+    #shutup
+    if any(re.search(r"\b" + re.escape(word) + r"\b", clean_text) for word in SHUTUP_WORDS):
+        add_random_reaction(
+            event.get("channel"),
+            event.get("ts"),
+            SHUTUP_REACTION
+        )
+    
     # yes and no
     if any(word in x for word in YES_WORDS):
         try:
@@ -241,6 +305,21 @@ def welcome_new_member(event, say):
         channel=channel
     )
 
+# exiting members
+@app.event("member_left_channel")
+def exiting_members(event, say):
+
+    user = event.get("user")
+    channel = event.get("channel")
+
+    if not user or not channel:
+        return
+
+    say(
+        text=(f"MEOWWWWWWWW someone left the cat :sadge::sadge::sadge: we will miss you! <@{user}>  :cat-heart:"
+        ),
+        channel=channel
+    )
 
 
 
