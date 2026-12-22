@@ -1,4 +1,3 @@
-from curses.ascii import SO
 import os
 import random
 import re 
@@ -16,7 +15,7 @@ load_dotenv()
 app = App(token=os.environ.get("SLACK_BOT_TOKEN"))
 
 ID = ["U0A8AA05GMC","U0AS3UCTVKK","U0ANSBEJBC7","U0C5YJG8XM4","U0BQKQB35H7","U0BQ28AQERX"]
-SEPICAL_ID = ["U01PJ08PR7S" , "josias aurel","josias","santa"]
+SEPICAL_ID = ["U01PJ08PR7S" ]
 HELP_ID = "F0CRG6AF00Z"
 MAIN_CHANNEL_ID = "C0CS8FW2UJC"
 BULLETIN_ID = "C0CKT7C6NTW"
@@ -34,7 +33,7 @@ THANKS_REACTION= ["cat-heart","hedgehog-love","smirky","heart", "cat-music","blo
 GOODBYE_REACTION = [ "cat-heart", "hedgehog-love", "cat-wave" ,"cat_blob","byee","anya-sad","agahi","lulu-jumping-on-the-bed","an2","uuh"]
 YES_WORDS = ["yes","yess","yep","yea","yeah","yup","ye","ya","yah"]
 NO_WORDS = ["no","nope","nah","nay","nuh","noo","nooo","noooo"]
-CHRISTMAS_WORDS = ["christmas","merry christmas","happy christmas","hohohoho","hohoho","hoho","santa"]
+CHRISTMAS_WORDS = ["christmas","merry christmas","happy christmas","hohohoho","hohoho","hoho",]
 CHRISTMAS_REACTION =[ "evergreen_tree","christmassy","christmas-cat","christmasparrot" , "advent-hat" , "advent-mint","advent-tree","advent-snowman","advent-cookie","advent-bow","advent-gift"]
 HIMOW_WORDS = ["who are you" , "what can u do ", "what can you do", "himow", "himoww","who wre u",]
 HIMOW_REACTION = ["cat-heart","cat-wave","cat-woah","cat-music","cat-sip","cat_blob","kitty-dance"]
@@ -45,17 +44,34 @@ SORRY_REPLY=["no problem :sob-wx:","its okay","nw :sob-wx:","no worries","no no 
 SHUTUP_WORDS = ["stop","stopp","stooop","keep quiet","shut up","shutup","stay away","leave me alone","dont talk to me","dont pinned me","dont ping me","dont ping me again"]
 SHUTUP_REACTION = ["heavysob","cryign" ,"cry-wx","cryin-anim","cry-wx-67","hu-cry","pls","ok-cry","cryign-ethmarks","ghost-cryin-anim","sobloud_cry", "godot-cry", "pepo-cry", "pig-cry"]
 LEADERBOARD_WORDS = ["top","leaderboard","top users","top user","top 5", "hackatime"]
-MUHE_WORDS = ["Muheheh","Muhehe","muheheh","muhehe"]
+MUHE_WORDS = ["Muheheh","Muhe","muhehehe","muhehe"]
 MUHE_REACTION = "muhehe"
 YAY_WORDS = ["yay","yay","yayy"]
 YAY_REACTION = ["yay2","yay-anya" ,"yay-cat"]
 THANK_HIMOW_WORDS = ["thanks himow","himow u are so nice","himow love  u","thank you himow","thankyou himow","thank u himow","thank u so much himow","thank you so much himow","thanks a lot himow","thanks alot himow", "tk himow","ty himow", "love u himow","love you himow","luv u himow","luv you himow"]
 THANK_HIMOW_REACTION= ["cat-heart","hedgehog-love","heart", "cat-music","blob_bounce","cat_blob", "cat-wave","cat-woah"]
 THANK_HIMOW_REPLY = ["MEOWWW :cat-heart: my ple " , "MEOWWW :cat-heart:"]
+ZONE = {
+    "UTC": "UTC",
+    "EST": "America/New_York",
+    "PST": "America/Los_Angeles",
+    "GMT": "Europe/London",
+    "CHINA": "Asia/Shanghai",
+    "SA": "Africa/Johannesburg",
+    "DUBAI": "Asia/Dubai",
+    "IST": "Asia/Kolkata",
+    "TORONTO": "America/Toronto",
+    "VANCOUVER": "America/Vancouver",
+    "CALGARY": "America/Edmonton",
+    "WINNIPEG": "America/Winnipeg",
+    "HALIFAX": "America/Halifax",
+    "ST_JOHNS": "America/St_Johns"
+}
+
 THREAD_REPLY_COUNT = {}
 
 def reply_limit(user, thread, say):
-    key= (user, thread, say)
+    key= (user, thread)
 
     count = THREAD_REPLY_COUNT.get(key, 0) 
     if count >= 5:
@@ -78,8 +94,20 @@ def add_random_reaction(channel, ts, reaction_list):
             print(f"EMOJI SKIPPED ({emoji}):", error.response["error"])
             continue 
 
+def convert_time(time_ , input , output):
+    input = ZONE[input]
+    output = ZONE[output]
+    time = datetime.strptime(time_, "%H:%M")
+    today = datetime.now(ZoneInfo(input)).date()
 
+    time = time.replace(
+        month=today.month,
+        day=today.day,
+        tzinfo=ZoneInfo(input)
+    )
+    convert = time.astimezone(ZoneInfo(output))
 
+    return convert.strftime("%H:%M")
 
 #mention 
 @app.event("message")
@@ -95,7 +123,23 @@ def on_message(event, say):
     x = clean_text.split()
     user = event.get("user")
     thread = event.get("thread_ts") or event.get("ts")
+    channel = event.get("channel")
+    
 
+    #time 
+    if "convert" in lcase and " to " in lcase:
+        words = lcase.split()
+        if len(words) == 5:
+            time_ = words[1]
+            input = words[2].upper()
+            output = words[4].upper()
+
+            user_time = convert_time(time_, input, output)
+            say(
+                text=f"MEOWWW :cat-heart: hey <@{user}> the time in {output} is {user_time} :cat-heart: ",
+                thread_ts=thread
+            )
+            return
 
 #sepecial mention
     if any(f"<@{uid}>" in text for uid in SEPICAL_ID):
@@ -107,7 +151,7 @@ def on_message(event, say):
         app.client.reactions_add(
                     channel=event.get("channel"),
                     timestamp=event.get("ts"),
-                    name=":santa:"
+                    name="santa"
                 )
         return
 
@@ -123,7 +167,7 @@ def on_message(event, say):
         app.client.reactions_add(
             channel=event.get("channel"),
             timestamp=event.get("ts"),
-            name=":wowsers:"
+            name="wowsers"
         )
         return
 
@@ -157,7 +201,7 @@ def on_message(event, say):
     # Greeting
     if clean_text in GREETING_WORDS:
         say(
-            text=f"MEOWWW :cat-heart: Hello <@{user}>! Welcome to <@{MAIN_CHANNEL_ID}>!!  I am HIMOW CAT you want to pet me then say meowww",
+            text=f"MEOWWW :cat-heart: Hello <@{user}>! Welcome to  <#{channel}>!!  I am HIMOW CAT you want to pet me then say meowww",
             thread_ts=thread
         )
         return
@@ -191,7 +235,7 @@ def on_message(event, say):
     # Meow
     if clean_text in MEOW_WORDS:
 
-        if not reply_limit(user, thread):
+        if not reply_limit(user, thread ,say):
             return
         say(
             text=f"MEOWWW :cat-heart:  <@{user}> ",
@@ -254,6 +298,7 @@ def on_message(event, say):
             text=f"MEOWWW :cat-heart: <@{user}> I am HIMOW CAT :cat-heart: ",
             thread_ts=thread
         )
+        return
 
     #sorry
     if any(re.search(r"\b" + re.escape(word) + r"\b", clean_text) for word in SORRY_WORD):
@@ -275,7 +320,8 @@ def on_message(event, say):
             event.get("ts"),
             SHUTUP_REACTION
         )
-
+        return
+    
     #muhe
     if any(re.search(r"\b"+ re.escape(word) + r"\b", clean_text) for word in MUHE_WORDS):
         add_random_reaction(
@@ -283,6 +329,7 @@ def on_message(event, say):
             event.get("ts"),
             MUHE_REACTION
         )
+        return
 
     #yay 
     if any(re.search(r"\b"+ re.escape(word) + r"\b", clean_text) for word in YAY_WORDS):
@@ -291,6 +338,7 @@ def on_message(event, say):
             event.get("ts"),
             YAY_REACTION
         )
+        return
 
     # thank himow
     if clean_text in THANK_HIMOW_WORDS:
@@ -303,6 +351,7 @@ def on_message(event, say):
             text=f"{random.choice(THANK_HIMOW_REPLY)}",
             thread_ts=thread
         )
+        return
 
     # yes and no
     if any(word in x for word in YES_WORDS):
