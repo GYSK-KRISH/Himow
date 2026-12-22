@@ -51,13 +51,13 @@ YAY_WORDS = ["yay","yay","yayy"]
 YAY_REACTION = ["yay2","yay-anya" ,"yay-cat"]
 THANK_HIMOW_WORDS = ["thanks himow","himow u are so nice","himow love  u","thank you himow","thankyou himow","thank u himow","thank u so much himow","thank you so much himow","thanks a lot himow","thanks alot himow", "tk himow","ty himow", "love u himow","love you himow","luv u himow","luv you himow"]
 THANK_HIMOW_REACTION= ["cat-heart","hedgehog-love","heart", "cat-music","blob_bounce","cat_blob", "cat-wave","cat-woah"]
-THANK_HIMOW_REPLY = []
+THANK_HIMOW_REPLY = ["MEOWWW :cat-heart: my ple " , "MEOWWW :cat-heart:"]
 THREAD_REPLY_COUNT = {}
 
-def reply_limit(user, thread):
-    key= (user, thread)
+def reply_limit(user, thread, say):
+    key= (user, thread, say)
 
-    count = THREAD_REPLY_COUNT.get(key, 0)
+    count = THREAD_REPLY_COUNT.get(key, 0) 
     if count >= 5:
         say(
             text=f"MEOWWWWW :catman: DONT SPAM <@{user}>! I WILL BE ANGRY :cat-gun::cat-gun-xmas::cat-gun-christmas::cat-guns:",
@@ -290,6 +290,18 @@ def on_message(event, say):
             event.get("channel"),
             event.get("ts"),
             YAY_REACTION
+        )
+
+    # thank himow
+    if clean_text in THANK_HIMOW_WORDS:
+        add_random_reaction(
+            event.get("channel"),
+            event.get("ts"),
+            THANK_HIMOW_REACTION
+        )
+        say(
+            text=f"{random.choice(THANK_HIMOW_REPLY)}",
+            thread_ts=thread
         )
 
     # yes and no
