@@ -16,11 +16,12 @@ app = App(token=os.environ.get("SLACK_BOT_TOKEN"))
 
 ID = ["U0A8AA05GMC","U0AS3UCTVKK","U0ANSBEJBC7","U0C5YJG8XM4","U0BQKQB35H7","U0BQ28AQERX"]
 SEPICAL_ID = ["U01PJ08PR7S" ]
+SEPICALNAME_WORD = [ "santa" ,"josias","josias aurel"]
 HELP_ID = "F0CRG6AF00Z"
 MAIN_CHANNEL_ID = "C0CS8FW2UJC"
 BULLETIN_ID = "C0CKT7C6NTW"
 BOT_ID = app.client.auth_test()["user_id"]
-GREETING_WORDS = ["hi", "hii","elloo","elloooo","ellooo","hi <@{BOT_ID}>","hello","hello <@{BOT_ID}> ","hey","heyy","heyyy","heyyyy","heyyyyy","heyyyyyy","heyyyyyyy","heyyyyyyyy","heyyyyyyyyy"]
+GREETING_WORDS = ["hi", "hii","elloo","elloooo","ellooo","hi <@{BOT_ID}>","hello","hello <@{BOT_ID}> ","hey","heyy","heyyy","heyyyy","heyyyyy","heyyyyyy","heyyyyyyy","heyyyyyyyy","heyyyyyyyyy","helow"]
 MEOW_WORDS = ["meow :cat-heart: ", "meow", "meowww", ":cat-heart: meowwww", "meow :cat-heart: meow", ":cat-heart: meow meoww", "meow meowww :cat-heart:","meoww","meowwwww","meoww <@{BOT_ID}>","meowww <@{BOT_ID}>","meowwwww <@{BOT_ID}>"]
 GM_WORDS = ["good morning","gmm","gmmm","gm","good morning <@{BOT_ID}>"]
 GN_WORDS = ["gn","gnnn","gnn","good night","good night <@{BOT_ID}>"]
@@ -65,7 +66,11 @@ ZONE = {
     "CALGARY": "America/Edmonton",
     "WINNIPEG": "America/Winnipeg",
     "HALIFAX": "America/Halifax",
-    "ST_JOHNS": "America/St_Johns"
+    "ST_JOHNS": "America/St_Johns",
+    "JAPAN": "Asia/Tokyo",
+    "KOREA": "Asia/Seoul",
+    "SINGAPORE": "Asia/Singapore",
+    "NEW_YORK": "America/New_York"
 }
 
 THREAD_REPLY_COUNT = {}
@@ -142,7 +147,7 @@ def on_message(event, say):
             return
 
 #sepecial mention
-    if any(f"<@{uid}>" in text for uid in SEPICAL_ID):
+    if any(f"<@{uid}>" in text for uid in SEPICAL_ID) or any(word in clean_text for word in SEPICALNAME_WORD):
         say(
             text=f"MEOWWWWW :cat-heart I am going to meet soon with <@{user}> and you know all him as SANTA :santa: :cat-heart:  ",
             thread_ts=thread
