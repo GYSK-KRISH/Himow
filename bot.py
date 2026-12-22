@@ -47,11 +47,11 @@ SHUTUP_REACTION = ["heavysob","cryign" ,"cry-wx","cryin-anim","cry-wx-67","hu-cr
 LEADERBOARD_WORDS = ["top","leaderboard","top users","top user","top 5", "hackatime"]
 MUHE_WORDS = ["Muheheh","Muhe","muhehehe","muhehe"]
 MUHE_REACTION = "muhehe"
-YAY_WORDS = ["yay","yay","yayy"]
+YAY_WORDS = ["yay","yay","yayy","yayy","yayyy","yayyyy","yayyyyy","yayyyyyy","yayyyyyyy","yayayayayayayaya","yayayayay","yayayay","yayayayaya","yayayayayayay","yayayayayayay"]
 YAY_REACTION = ["yay2","yay-anya" ,"yay-cat"]
 THANK_HIMOW_WORDS = ["thanks himow","himow u are so nice","himow love  u","thank you himow","thankyou himow","thank u himow","thank u so much himow","thank you so much himow","thanks a lot himow","thanks alot himow", "tk himow","ty himow", "love u himow","love you himow","luv u himow","luv you himow"]
 THANK_HIMOW_REACTION= ["cat-heart","hedgehog-love","heart", "cat-music","blob_bounce","cat_blob", "cat-wave","cat-woah"]
-THANK_HIMOW_REPLY = ["MEOWWW :cat-heart: my ple " , "MEOWWW :cat-heart:"]
+THANK_HIMOW_REPLY = ["MEOWWW :cat-heart: my ple " , "MEOWWW :cat-heart:" ,"MEOWWW :cat-heart: your welcome" ]
 ZONE = {
     "UTC": "UTC",
     "EST": "America/New_York",
@@ -149,7 +149,7 @@ def on_message(event, say):
 #sepecial mention
     if any(f"<@{uid}>" in text for uid in SEPICAL_ID) or any(word in clean_text for word in SEPICALNAME_WORD):
         say(
-            text=f"MEOWWWWW :cat-heart: I am going to meet soon with <@{user}> and you know all him as SANTA :santa: :cat-heart:  ",
+            text=f"MEOWWWWW :cat-heart: I am going to meet soon with *@/josias* and you know all him as SANTA :santa: :cat-heart:  ",
             thread_ts=thread
         ) 
 
