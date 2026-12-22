@@ -48,6 +48,45 @@ def get_hackatime_leaderboard():
         return "failed 2"
 
 
+def get_top_proje(username):
+
+    url = f"https://hackatime.hackclub.com/api/v1/users/{username}/projects/details"
+
+    try:
+        response = requests.get(url, timeout=20)
+
+        if response.status_code == 200:
+            data = response.json()
+            proj = data.get("proj", [])
+
+            proj.sort(
+                key=lambda project: project.get("total_seconds", 0),
+                reverse=True
+            )
+
+            message = ""
+
+            for project in proj[1:4]:
+                name = project.get("name", "Unknown")
+                sec = project.get("total_seconds", 0)
+                hours = sec // 3600
+                min = (sec % 3600) // 60
+
+                message += f" -  {name} —> {hours}h {min}min\n"
+
+            if len(proj) == 0:
+                message = "no proj"
+
+            return message
+
+        return "no proj"
+
+    except requests.exceptions.RequestException as error:
+        print("PROJ ERROR:", error)
+        return "no proj"
+
+
+
 def get_top_user_ranking():
     leaderboard = []
 
@@ -89,6 +128,8 @@ def get_top_user_ranking():
         
         message += f"{rank}. {username} \n"
         message += f"  :cat-woah:  Time: {hours}h {minutes}min :cat-woah: \n "
+        message += f"  :cat-music:  Top Projects: \n"
+        message += f" {get_top_proje(username)} \n"
 
     if len(leaderboard) == 0:
         message += "No data"
