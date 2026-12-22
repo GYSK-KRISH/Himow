@@ -149,7 +149,7 @@ def on_message(event, say):
 #sepecial mention
     if any(f"<@{uid}>" in text for uid in SEPICAL_ID) or any(word in clean_text for word in SEPICALNAME_WORD):
         say(
-            text=f"MEOWWWWW :cat-heart I am going to meet soon with <@{user}> and you know all him as SANTA :santa: :cat-heart:  ",
+            text=f"MEOWWWWW :cat-heart: I am going to meet soon with <@{user}> and you know all him as SANTA :santa: :cat-heart:  ",
             thread_ts=thread
         ) 
 
