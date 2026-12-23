@@ -54,7 +54,7 @@ THANK_HIMOW_REACTION= ["cat-heart","hedgehog-love","heart", "cat-music","blob_bo
 THANK_HIMOW_REPLY = ["MEOWWW :cat-heart: my ple " , "MEOWWW :cat-heart:" ,"MEOWWW :cat-heart: your welcome" ]
 BLOB_WORDS = ["blob","blobcat"]
 BLOB_REACTION = ["cat-heart" ,"marineblob","funblob","blob-yay","yay2","yaaaaaaay"]
-BLOB_REPLY = ["MEOWWW HIMOW *X* blob","WE BOTH ARE BFF :marineblob: *X* :cat-heart:","MEOWWW :cat-heart: blob is my best friend :marineblob: *X* :cat-heart:","WE BOTH ARE BFF :funblob: *X* :cat-heart:","MEOWWW :cat-heart: blob is my best friend :funblob: *X* :cat-heart:"]
+BLOB_REPLY = ["MEOWWW  :cat-heart: HIMOW *X* blob","WE BOTH ARE BFF :marineblob: *X* :cat-heart:","MEOWWW :cat-heart: blob is my best friend :marineblob: *X* :cat-heart:","WE BOTH ARE BFF :funblob: *X* :cat-heart:","MEOWWW :cat-heart: blob is my best friend :funblob: *X* :cat-heart:"]
 ZONE = {
     "UTC": "UTC",
     "EST": "America/New_York",
@@ -243,7 +243,7 @@ def on_message(event, say):
     # Meow
     if clean_text in MEOW_WORDS:
 
-        if not reply_limit(user, thread):
+        if not reply_limit(user, thread, say):
             return
         say(
             text=f"MEOWWW :cat-heart:  <@{user}> ",
@@ -423,7 +423,7 @@ def exiting_members(event, say):
         return
 
     say(
-        text=(f"MEOWWWWWWWW someone left the cat :sadge::sadge::sadge: we will miss you! <@{user}>  :cat-heart:"
+        text=(f"MEOWWWWWWWW :sad-cat-thumbs-up: SOMEONE LEFT THE HIMOW :sadge: we will miss you tooo much!!!!!!! <@{user}>  :cat-heart:"
         ),
         channel=channel
     )

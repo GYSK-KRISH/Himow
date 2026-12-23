@@ -31,8 +31,12 @@ MADE FOR : SLACK
 ![alt text](assest/pic5.png)
 
 ---
+# DEMO
+![alt text](assest/demo.gif)
 
-# SETUP
+---
+
+# <div align="center">  # SETUP
 - **GO INTO SLACK**
 - **MAKE YOUR CHANNEL OR USE PEREXITING CHANNEL WITH PERMISION OF THT CHANNEL MANGER**
 - **THEN TYPE  @himow**
@@ -50,6 +54,13 @@ MADE FOR : SLACK
 ---
 ![alt text](assest/pic4.png) 
 
+---
+# <div align="center">   # SETUP GIFT
+
+---
+
+![alt text](assest/setup1.gif)
+![alt text](assest/setup2.gif)
 
 ---- 
 # <div align="center"> SPECIAL THANKS
