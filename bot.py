@@ -14,7 +14,7 @@ load_dotenv()
 
 app = App(token=os.environ.get("SLACK_BOT_TOKEN"))
 
-ID = ["U0A8AA05GMC","U0AS3UCTVKK","U0ANSBEJBC7","U0C5YJG8XM4","U0BQKQB35H7","U0BQ28AQERX","U0C069E962C","U094GGXQ03A"]
+ID = ["U0A8AA05GMC","U0AS3UCTVKK","U0ANSBEJBC7","U0C5YJG8XM4","U0BQKQB35H7","U0BQ28AQERX","U0C069E962C","U094GGXQ03A","U09ECB3B38T","U0B7B1NM8P3"]
 SEPICAL_ID = ["U01PJ08PR7S" ]
 SEPICALNAME_WORD = [ "santa" ,"josias","josias aurel"]
 HELP_ID = ["F0CRG6AF00Z"]
@@ -45,13 +45,16 @@ SORRY_REPLY=["no problem :sob-wx:","its okay","nw :sob-wx:","no worries","no no 
 SHUTUP_WORDS = ["stop","stopp","stooop","keep quiet","shut up","shutup","stay away","leave me alone","dont talk to me","dont pinned me","dont ping me","dont ping me again"]
 SHUTUP_REACTION = ["heavysob","cryign" ,"cry-wx","cryin-anim","cry-wx-67","hu-cry","pls","ok-cry","cryign-ethmarks","ghost-cryin-anim","sobloud_cry", "godot-cry", "pepo-cry", "pig-cry"]
 LEADERBOARD_WORDS = ["top","leaderboard","top users","top user","top 5", "hackatime"]
-MUHE_WORDS = ["Muheheh","Muhe","muhehehe","muhehe"]
+MUHE_WORDS = ["Muheheh","Muhe","muhehehe","muhehe","muhe","Muhehe","muheheh","muhehehh","muhehehhh","muhehehhhh"]
 MUHE_REACTION = ["muhehe","cool-"]
 YAY_WORDS = ["yay","yay","yayy","yayy","yayyy","yayyyy","yayyyyy","yayyyyyy","yayyyyyyy","yayayayayayayaya","yayayayay","yayayay","yayayayaya","yayayayayayay","yayayayayayay"]
 YAY_REACTION = ["yay2","yay-anya" ,"yay-cat"]
-THANK_HIMOW_WORDS = ["thanks himow","himow u are so nice","himow love  u","thank you himow","thankyou himow","thank u himow","thank u so much himow","thank you so much himow","thanks a lot himow","thanks alot himow", "tk himow","ty himow", "love u himow","love you himow","luv u himow","luv you himow"]
+THANK_HIMOW_WORDS = ["thanks himow","himow u are so nice","himow love  u","thank you himow","thankyou himow","thank u himow","thank u so much himow","thank you so much himow","thanks a lot himow","thanks alot himow", "tk himow","ty himow", "love u himow","love you himow","luv u himow","luv you himow <@{BOT_ID}>" ,"<@{BOT_ID}>" ]
 THANK_HIMOW_REACTION= ["cat-heart","hedgehog-love","heart", "cat-music","blob_bounce","cat_blob", "cat-wave","cat-woah"]
 THANK_HIMOW_REPLY = ["MEOWWW :cat-heart: my ple " , "MEOWWW :cat-heart:" ,"MEOWWW :cat-heart: your welcome" ]
+BLOB_WORDS = ["blob","blobcat"]
+BLOB_REACTION = ["cat-heart" ,"marineblob","funblob","blob-yay","yay2","yaaaaaaay"]
+BLOB_REPLY = ["MEOWWW HIMOW *X* blob","WE BOTH ARE BFF :marineblob: *X* :cat-heart:","MEOWWW :cat-heart: blob is my best friend :marineblob: *X* :cat-heart:","WE BOTH ARE BFF :funblob: *X* :cat-heart:","MEOWWW :cat-heart: blob is my best friend :funblob: *X* :cat-heart:"]
 ZONE = {
     "UTC": "UTC",
     "EST": "America/New_York",
@@ -346,7 +349,7 @@ def on_message(event, say):
         return
 
     # thank himow
-    if clean_text in THANK_HIMOW_WORDS:
+    if any(re.search(r"\b"+ re.escape(word) + r"\b", clean_text) for word in THANK_HIMOW_WORDS):
         add_random_reaction(
             event.get("channel"),
             event.get("ts"),
@@ -354,6 +357,19 @@ def on_message(event, say):
         )
         say(
             text=f"{random.choice(THANK_HIMOW_REPLY)}",
+            thread_ts=thread
+        )
+        return
+
+    # blob
+    if any(re.search(r"\b"+ re.escape(word) + r"\b", clean_text) for word in BLOB_WORDS):
+        add_random_reaction(
+            event.get("channel"),
+            event.get("ts"),
+            BLOB_REACTION
+        )
+        say(
+            text=f"{random.choice(BLOB_REPLY)}",
             thread_ts=thread
         )
         return
