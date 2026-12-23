@@ -22,7 +22,7 @@ MADE FOR : SLACK
 
 ----
 # <div align="center"> BOT TEST CHANNEL 
-COME TO SAY **MEOWW**
+# <div align="center"> COME TO SAY **MEOWW**
 [![alt text](assest/Himow.jpg)](https://hackclub.enterprise.slack.com/archives/C0CS2N7JKDJ)
 
 ---

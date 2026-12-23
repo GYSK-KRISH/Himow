@@ -1,7 +1,7 @@
 # import http.client
 import requests
 
-USERNAME = ["GYSK-KRISH", "AkshatPaji","solstar.ansh","Tung Tung Tung Sahir","elinapande08","Mexi","hiiii","Hesitant"]
+USERNAME = ["GYSK-KRISH", "AkshatPaji","solstar.ansh","Tung Tung Tung Sahir","elinapande08","Mexi","hiiii","Hesitant","AbhinavGupta"]
 
 def get_hackatime_leaderboard():
 
@@ -57,8 +57,7 @@ def get_top_proje(username):
 
         if response.status_code == 200:
             data = response.json()
-            proj = data.get("proj", [])
-
+            proj = data.get("projects", [])
             proj.sort(
                 key=lambda project: project.get("total_seconds", 0),
                 reverse=True
@@ -66,7 +65,7 @@ def get_top_proje(username):
 
             message = ""
 
-            for project in proj[1:4]:
+            for project in proj[0:3]:
                 name = project.get("name", "Unknown")
                 sec = project.get("total_seconds", 0)
                 hours = sec // 3600

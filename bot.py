@@ -14,19 +14,19 @@ load_dotenv()
 
 app = App(token=os.environ.get("SLACK_BOT_TOKEN"))
 
-ID = ["U0A8AA05GMC","U0AS3UCTVKK","U0ANSBEJBC7","U0C5YJG8XM4","U0BQKQB35H7","U0BQ28AQERX"]
+ID = ["U0A8AA05GMC","U0AS3UCTVKK","U0ANSBEJBC7","U0C5YJG8XM4","U0BQKQB35H7","U0BQ28AQERX","U0C069E962C","U094GGXQ03A"]
 SEPICAL_ID = ["U01PJ08PR7S" ]
 SEPICALNAME_WORD = [ "santa" ,"josias","josias aurel"]
-HELP_ID = "F0CRG6AF00Z"
-MAIN_CHANNEL_ID = "C0CS8FW2UJC"
-BULLETIN_ID = "C0CKT7C6NTW"
+HELP_ID = ["F0CRG6AF00Z"]
+MAIN_CHANNEL_ID = ["C0CS8FW2UJC"]
+BULLETIN_ID = ["C0CKT7C6NTW"]
 BOT_ID = app.client.auth_test()["user_id"]
 GREETING_WORDS = ["hi", "hii","elloo","elloooo","ellooo","hi <@{BOT_ID}>","hello","hello <@{BOT_ID}> ","hey","heyy","heyyy","heyyyy","heyyyyy","heyyyyyy","heyyyyyyy","heyyyyyyyy","heyyyyyyyyy","helow"]
 MEOW_WORDS = ["meow :cat-heart: ", "meow", "meowww", ":cat-heart: meowwww", "meow :cat-heart: meow", ":cat-heart: meow meoww", "meow meowww :cat-heart:","meoww","meowwwww","meoww <@{BOT_ID}>","meowww <@{BOT_ID}>","meowwwww <@{BOT_ID}>"]
 GM_WORDS = ["good morning","gmm","gmmm","gm","good morning <@{BOT_ID}>"]
 GN_WORDS = ["gn","gnnn","gnn","good night","good night <@{BOT_ID}>"]
 HELP_WORDS = ["help", "help me", "need help", "anyone help", "support","how many "]
-BAD_WORDS = ["wtf","fu_k","fuck","f_ck","f_u_c_k","fucking","bitch","asshole","wf"]
+BAD_WORDS = ["wtf","fu_k","fuck","f_ck","f_u_c_k","fucking","bitch","asshole","wf","bad"]
 OK_WORDS = ["ok","okk","oko","ookk","okay","okkk","okkkk","okkkkk","okkkkkk","okkkkkkk","okkkkkkkk","okieeee","okieee","okiee","okie","okiee <@{BOT_ID}>","okie <@{BOT_ID}>"]
 THANKS_WORDS = ["thanks","thank you","thankyou","thank u","thank u so much","thank you so much","thanks a lot","thanks alot", "tk","ty" ]
 GOODBYE_WORDS = ["bye","goodbye","see you","see ya","see u","see you later","see ya later","see u later","bye bye",]
@@ -39,14 +39,14 @@ CHRISTMAS_REACTION =[ "evergreen_tree","christmassy","christmas-cat","christmasp
 HIMOW_WORDS = ["who are you" , "what can u do ", "what can you do", "himow", "himoww","who wre u",]
 HIMOW_REACTION = ["cat-heart","cat-wave","cat-woah","cat-music","cat-sip","cat_blob","kitty-dance"]
 HIMOW_REPLY = ["I am HIMOW CAT :cat-heart" , "I am HIMOW cat i like meowwww to much :cat-heart:"]
-SORRY_WORD = ["soory" ,"im so sorry" ,"idk", "idont know", "i dont know"]
+SORRY_WORD = ["soory" ,"sorry","im so sorry" ,"idk", "idont know", "i dont know"]
 SORRY_REACTION=["thumbsup-dino","christmassy","kitty-shrug","kitty-dab"]
 SORRY_REPLY=["no problem :sob-wx:","its okay","nw :sob-wx:","no worries","no no dw :sob-wx:", "dw","dont worry about it","its alright","its ok","its no problem","its all good"]
 SHUTUP_WORDS = ["stop","stopp","stooop","keep quiet","shut up","shutup","stay away","leave me alone","dont talk to me","dont pinned me","dont ping me","dont ping me again"]
 SHUTUP_REACTION = ["heavysob","cryign" ,"cry-wx","cryin-anim","cry-wx-67","hu-cry","pls","ok-cry","cryign-ethmarks","ghost-cryin-anim","sobloud_cry", "godot-cry", "pepo-cry", "pig-cry"]
 LEADERBOARD_WORDS = ["top","leaderboard","top users","top user","top 5", "hackatime"]
 MUHE_WORDS = ["Muheheh","Muhe","muhehehe","muhehe"]
-MUHE_REACTION = "muhehe"
+MUHE_REACTION = ["muhehe","cool-"]
 YAY_WORDS = ["yay","yay","yayy","yayy","yayyy","yayyyy","yayyyyy","yayyyyyy","yayyyyyyy","yayayayayayayaya","yayayayay","yayayay","yayayayaya","yayayayayayay","yayayayayayay"]
 YAY_REACTION = ["yay2","yay-anya" ,"yay-cat"]
 THANK_HIMOW_WORDS = ["thanks himow","himow u are so nice","himow love  u","thank you himow","thankyou himow","thank u himow","thank u so much himow","thank you so much himow","thanks a lot himow","thanks alot himow", "tk himow","ty himow", "love u himow","love you himow","luv u himow","luv you himow"]
@@ -192,7 +192,7 @@ def on_message(event, say):
     # Mention
     if any(f"<@{uid}>" in text for uid in ID):
         say(
-            text=f" <@{user}> Please allow me a moment to prepare a response.... I will get back to you shortly! :cat-heart: ",
+            text=f" <@{user}>:cool-: Please allow me a moment to prepare a response.... I will get back to you its shorty!!!!! :cat-heart: ",
             thread_ts=thread
         ) 
 
@@ -240,7 +240,7 @@ def on_message(event, say):
     # Meow
     if clean_text in MEOW_WORDS:
 
-        if not reply_limit(user, thread ,say):
+        if not reply_limit(user, thread):
             return
         say(
             text=f"MEOWWW :cat-heart:  <@{user}> ",
