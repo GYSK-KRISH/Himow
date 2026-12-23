@@ -2,6 +2,7 @@
 
 > **Your friendly little cat who brings good vibes in your group chat in slack** 
 
+[![alt text](assest/Himow.jpg)](https://hackclub.enterprise.slack.com/archives/C0CS2N7JKDJ)
 
 
 >
@@ -16,14 +17,24 @@ MADE FOR : SLACK
 - Welcome Messages
 - Friendly Replies
 - Message Reactions
-- hacktimer leaderbord
+- Hacktimer leaderbord
+- Time conversion
 
 
 
 ----
-# <div align="center"> BOT TEST CHANNEL 
-# <div align="center"> COME TO SAY **MEOWW**
-[![alt text](assest/Himow.jpg)](https://hackclub.enterprise.slack.com/archives/C0CS2N7JKDJ)
+# <div align="center"> BOT TEST CHANNEL  COME TO SAY **MEOWW**
+
+<div align="center">
+  <a href="https://hackclub.enterprise.slack.com/archives/C0CS2N7JKDJ">
+    <img src="assest/slack.svg"
+         width="65"
+         height="65"
+         alt="Slack"
+         style="border-radius: 50%; background-color: white; padding: 12px;">
+  </a>
+</div>
+
 
 ---
 # CHAT
@@ -40,6 +51,7 @@ MADE FOR : SLACK
 - **GO INTO SLACK**
 - **MAKE YOUR CHANNEL OR USE PEREXITING CHANNEL WITH PERMISION OF THT CHANNEL MANGER**
 - **THEN TYPE  @himow**
+
 ---
 ![alt text](assest/pic2.png) 
 
@@ -63,6 +75,74 @@ MADE FOR : SLACK
 ![alt text](assest/setup2.gif)
 
 ---- 
+
+
+## IF YOU NOT UNDERSTAND ABOVE  
+
+1. Open a Slack channel where you have permission to add apps
+2. Type `@himow` and select the bot.
+3. Click **Add to channel**
+4. Say **meowww** and let Himow do its thing
+
+---
+
+## Run locally
+
+1. Clone this repository:
+
+```bash
+git clone https://github.com/GYSK-KRISH/Himow.git
+cd Himow
+```
+
+2. Create and activate a virtual environment, then install the packages:
+
+```bash
+python -m venv venv
+pip install requirements
+```
+
+3. rename `.env.example` too `.env` file:
+
+```env
+SLACK_BOT_TOKEN=
+SLACK_APP_TOKEN=
+HACKATIME_CLIENT_ID=
+HACKATIME_CLIENT_SECRET=
+HACKATIME_REDIRECT_URI=
+```
+
+4. Start the bot:
+
+```bash
+python bot.py
+python hackatime.py
+```
+
+5. Change as per your channel:
+```text
+ID 
+SEPICAL_ID 
+HELP_ID
+MAIN_CHANNEL_ID 
+BULLETIN_ID 
+
+```
+
+> [!CAUTION]
+> **NOTE:** Keep your `.env` file private
+> never upload your Slack and Hackatime tokens to GitHub
+
+---
+
+## Project files
+
+- `bot.py` — Slack bot features and event handlers.
+- `hackatime.py` — Hackatime leaderboard and project data.
+- `assest/` — Screenshots and demo media.
+
+---
+
 # <div align="center"> SPECIAL THANKS
 
 A huge thanks to everyone who supported, spamming meow and helped 
