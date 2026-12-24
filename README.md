@@ -24,6 +24,7 @@ MADE FOR : SLACK
 
 ----
 # <div align="center"> BOT TEST CHANNEL  COME TO SAY **MEOWW**
+# <div align="center"> CLICK LOGO OF SLACK AND YOUTUBE
 
 <div align="center">
   <a href="https://hackclub.enterprise.slack.com/archives/C0CS2N7JKDJ">
@@ -35,6 +36,20 @@ MADE FOR : SLACK
   </a>
 </div>
 
+<div align="center">
+  <a href="https://www.youtube.com/watch?v=LzKoyHri9zQ">
+    <img src="assest/yt.png"
+         width="65"
+         height="65"
+         alt="Yt"
+         style="border-radius: 50%; background-color: white; padding: 12px;">
+  </a>
+</div>
+
+
+---
+# <div align="center">  SLACK CHANNEL 
+<div align="center"> https://hackclub.enterprise.slack.com/archives/C0CS2N7JKDJ
 
 ---
 # CHAT
