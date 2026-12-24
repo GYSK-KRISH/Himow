@@ -97,7 +97,7 @@ MADE FOR : SLACK
 1. Open a Slack channel where you have permission to add apps
 2. Type `@himow` and select the bot.
 3. Click **Add to channel**
-4. Say **meowww** and let Himow do its thing
+4. Say **meowww** and let Himow do its thing in Thread 
 
 ---
 
