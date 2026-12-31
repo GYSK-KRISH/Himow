@@ -227,6 +227,46 @@ def on_message(event, say):
         )
         return
 
+        #meow ranking
+    if clean_text in MEOW_COUNT:
+        rankings = sorted(
+            meow_count.items(),
+            key=lambda x: x[1],
+            reverse=True
+        )
+
+        message = "MEOWWW :cat-heart: MEOW RANKING :cat-heart:\n"
+
+        if not rankings:
+            message += "MEOWWW NOOO meowwww :heartbreak:"
+        else:
+            for i, (uid, count) in enumerate(rankings):
+                message += f"{i+1}. <@{uid}> - {count} meowww :cat-heart:\n"
+
+        say(text=message, thread_ts=thread)
+        return
+
+    
+    #himow ranking
+    if clean_text in HIMOW_COUNT:
+        rankings = sorted(
+            himow_count.items(),
+            key=lambda x: x[1],
+            reverse=True
+        )
+
+        message = "MEOWWW :cat-heart: HIMOW RANKING :cat-heart:\n"
+
+        if not rankings:
+            message += "MEOWWW NOOO himowww :heartbreak:"
+        else:
+            for i, (uid, count) in enumerate(rankings):
+                message += f"{i+1}. <@{uid}> - {count} himowww :cat-heart:\n"
+
+        say(text=message, thread_ts=thread)
+        return
+
+
 
     ##if not reply_limit(user, thread):
     ##    return
@@ -424,47 +464,6 @@ def on_message(event, say):
             thread_ts=thread
         )'''
         return
-
-    if clean_text in MEOW_COUNT:
-        rankings = sorted(
-            meow_count.items(),
-            key=lambda x : x [1],
-            reverse= True
-        )
-
-        message = "MEOWWW :cat-heart: MEOW RANKING :cat-heart: \n"
-        say(text=message, thread_ts=thread)
-
-        if not rankings :
-            message += "MEOWWW::: NOOO meowwww :heartbreak: "
-
-        else: 
-            for i , (uid , count) in enumerate(rankings):
-                message += f"{i+1}. <@{uid}> - {count} meowww :cat-heart:\n"
-
-        say(text = message , thread_ts = thread)
-        return
-
-    if clean_text in HIMOW_COUNT:
-        rankings = sorted(
-            himow_count.items(),
-            key=lambda x : x [1],
-            reverse= True
-        )
-
-        message = "MEOWWW :cat-heart: HIMOW RANKING :cat-heart: \n"
-        say(text=message, thread_ts=thread)
-
-        if not rankings : 
-            message += "MEOWWW ::: NOOO himowww :heartbreak: "
-
-        else:
-            for i , (uid ,count) in enumerate(rankings):
-                message += f"{i+1}. <@{uid}> - {count} himowww :cat-heart:\n"
-
-        say(text = message , thread_ts = thread)
-        return
-
 
 
     # yes and no
