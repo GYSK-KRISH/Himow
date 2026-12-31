@@ -510,7 +510,7 @@ def send_year_message(wait, zones):
             channel=channel,
             file=os.path.join(
                 os.path.dirname(__file__),
-                "assets",
+                "assest",
                 "himow_new_year.webp"
             ),
             filename="himow_new_year.webp",
@@ -541,7 +541,7 @@ def new_year_message():
             2027, 1, 1, 0, 0,
             tzinfo=ZoneInfo(zone)
         )
-
+        
         new_time = new_year.astimezone(timezone.utc)
 
         if new_time > now:
@@ -556,9 +556,23 @@ def new_year_message():
             target=send_year_message,
             args=(wait, zones)
         ).start()
-    print("NEW YEAR ")
 
 
+    ist_time = datetime(
+        2027, 1, 1, 0, 0,
+        tzinfo=ZoneInfo("Asia/Kolkata")
+    )
+    
+    ist_utc = ist_time.astimezone(timezone.utc)
+    wait = (ist_utc - now).total_seconds()
+
+    if wait > 0:
+        threading.Thread(
+            target=lambda: (
+                time.sleep(wait),
+                send_personal_new_year(MAIN_CHANNEL_ID[0])
+            )
+        ).start()
 
 if __name__ == "__main__":
     print("meowWw krish")
