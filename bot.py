@@ -58,6 +58,8 @@ BLOB_REACTION = ["cat-heart" ,"marineblob","funblob","blob-yay","yay2","yaaaaaaa
 BLOB_REPLY = ["MEOWWW  :cat-heart: HIMOW *X* blob","WE BOTH ARE BFF :marineblob: *X* :cat-heart:","MEOWWW :cat-heart: blob is my best friend :marineblob: *X* :cat-heart:","WE BOTH ARE BFF :funblob: *X* :cat-heart:","MEOWWW :cat-heart: blob is my best friend :funblob: *X* :cat-heart:"]
 DM_WORD = ["dm","dm me","dm me please","dm me plz", "message me"]
 COUNTDOWN_WORDS = ["countdown","new year countdown","time left"]
+MEOW_COUNT = ["meow rank", "meow ranking", "cat rank"]
+HIMOW_COUNT = ["himow rank", "himow ranking"]
 ZONE = {
     "UTC": "UTC",
     "EST": "America/New_York",
@@ -78,6 +80,8 @@ ZONE = {
     "SINGAPORE": "Asia/Singapore",
     "NEW_YORK": "America/New_York"
 }
+meow_count = {}
+himow_count = {}
 
 THREAD_REPLY_COUNT = {}
 
@@ -137,6 +141,16 @@ def on_message(event, say):
     channel = event.get("channel")
 
 
+    if user:
+        if re.search(r"\bmeow+\b",  clean_text):
+            meow_count[user] = meow_count.get(user, 0) + 1
+
+            
+        if re.search(r"\bhimow+\b", clean_text):
+            himow_count[user] = himow_count.get(user, 0) + 1
+
+
+
     #NEW YEAR COUNTDOWN 
     if clean_text  in COUNTDOWN_WORDS:
         now = datetime.now(timezone.utc)
@@ -158,6 +172,14 @@ def on_message(event, say):
         )
         return
     
+    # NEW YEAR REPLY
+    if re.search(r"\bnew\s+year\b", clean_text):
+        say(
+            text=":cat-heart: :partyblob::yay-cat: *HAPPY NEW YEAR 2027* :partyblob::yay-cat: :cat-heart:",
+            thread_ts=thread
+        )
+        return
+#hjhuggfdfhdhfd
 
     #time 
     if "convert" in lcase and " to " in lcase:
@@ -395,11 +417,54 @@ def on_message(event, say):
             event.get("ts"),
             BLOB_REACTION
         )
+        '''
         say(
             text=f"{random.choice(BLOB_REPLY)}",
             thread_ts=thread
-        )
+        )'''
         return
+
+    if clean_text in MEOW_COUNT:
+        rankings = sorted(
+            meow_count.items(),
+            key=lambda x : x [1],
+            reverse= True
+        )
+
+        message = "MEOWWW :cat-heart: MEOW RANKING :cat-heart: \n"
+        say(text=message, thread_ts=thread)
+
+        if not rankings :
+            message += "MEOWWW::: NOOO meowwww :heartbreak: "
+
+        else: 
+            for i , (uid , count) in enumerate(rankings):
+                message += f"{i+1}. <@{uid}> - {count} meowww :cat-heart:\n"
+
+        say(text = message , thread_ts = thread)
+        return
+
+    if clean_text in HIMOW_COUNT:
+        rankings = sorted(
+            himow_count.items(),
+            key=lambda x : x [1],
+            reverse= True
+        )
+
+        message = "MEOWWW :cat-heart: HIMOW RANKING :cat-heart: \n"
+        say(text=message, thread_ts=thread)
+
+        if not rankings : 
+            message += "MEOWWW ::: NOOO himowww :heartbreak: "
+
+        else:
+            for i , (uid ,count) in enumerate(rankings):
+                message += f"{i+1}. <@{uid}> - {count} himowww :cat-heart:\n"
+
+        say(text = message , thread_ts = thread)
+        return
+
+
 
     # yes and no
     if any(word in x for word in YES_WORDS):
@@ -531,8 +596,25 @@ def send_year_message(wait, zones):
 
 
 # NEW YEAR SCHEDULER
+# NEW YEAR SCHEDULER
 def new_year_message():
 
+    min = 60
+    sec = 60
+    limit = 5
+
+    for i in range(limit):
+        print(f"HAPPY NEW YEAR BY :himow: 2027 {i+1}/{limit}")
+
+        send_year_message(0, ["IST"])
+
+        if i < limit - 1:
+            time.sleep(5 * min * sec)
+    print("NEW YEAR CELEBRATION REACHED THE END")
+
+
+
+'''
     now = datetime.now(timezone.utc)
     announcements = {}
 
@@ -573,6 +655,8 @@ def new_year_message():
                 send_personal_new_year(MAIN_CHANNEL_ID[0])
             )
         ).start()
+        
+    '''
 
 if __name__ == "__main__":
     print("meowWw krish")
