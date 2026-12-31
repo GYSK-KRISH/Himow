@@ -599,17 +599,13 @@ def send_year_message(wait, zones):
 # NEW YEAR SCHEDULER
 def new_year_message():
 
-    min = 60
-    sec = 60
-    limit = 5
-
-    for i in range(limit):
-        print(f"HAPPY NEW YEAR BY :himow: 2027 {i+1}/{limit}")
+    for i in range(5):
+        print(f"HAPPY NEW YEAR BY :himow: 2027 {i+1}/{5}")
 
         send_year_message(0, ["IST"])
 
-        if i < limit - 1:
-            time.sleep(5 * min * sec)
+        if i < 5 - 1:
+            time.sleep(5 * 60 * 60)
     print("NEW YEAR CELEBRATION REACHED THE END")
 
 
