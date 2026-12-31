@@ -2,6 +2,7 @@ import os
 import random
 import re 
 import time 
+import threading
 from dotenv import load_dotenv
 from slack_bolt import App
 from slack_bolt.adapter.socket_mode import SocketModeHandler
@@ -37,7 +38,7 @@ NO_WORDS = ["no","nope","nah","nay","nuh","noo","nooo","noooo"]
 CHRISTMAS_WORDS = ["christmas","merry christmas","happy christmas","hohohoho","hohoho","hoho",]
 CHRISTMAS_REACTION =[ "evergreen_tree","christmassy","christmas-cat","christmasparrot" , "advent-hat" , "advent-mint","advent-tree","advent-snowman","advent-cookie","advent-bow","advent-gift"]
 HIMOW_WORDS = ["who are you" , "what can u do ", "what can you do", "himow", "himoww","who wre u",]
-HIMOW_REACTION = ["cat-heart","cat-wave","cat-woah","cat-music","cat-sip","cat_blob","kitty-dance"]
+HIMOW_REACTION = ["cat-heart","cat-wave","cat-woah","cat-music","cat-sip","cat_blob","kitty-dance", "himow"]
 HIMOW_REPLY = ["I am HIMOW CAT :cat-heart" , "I am HIMOW cat i like meowwww to much :cat-heart:"]
 SORRY_WORD = ["soory" ,"sorry","im so sorry" ,"idk", "idont know", "i dont know"]
 SORRY_REACTION=["thumbsup-dino","christmassy","kitty-shrug","kitty-dab"]
@@ -55,6 +56,8 @@ THANK_HIMOW_REPLY = ["MEOWWW :cat-heart: my ple " , "MEOWWW :cat-heart:" ,"MEOWW
 BLOB_WORDS = ["blob","blobcat"]
 BLOB_REACTION = ["cat-heart" ,"marineblob","funblob","blob-yay","yay2","yaaaaaaay"]
 BLOB_REPLY = ["MEOWWW  :cat-heart: HIMOW *X* blob","WE BOTH ARE BFF :marineblob: *X* :cat-heart:","MEOWWW :cat-heart: blob is my best friend :marineblob: *X* :cat-heart:","WE BOTH ARE BFF :funblob: *X* :cat-heart:","MEOWWW :cat-heart: blob is my best friend :funblob: *X* :cat-heart:"]
+DM_WORD = ["dm","dm me","dm me please","dm me plz", "message me"]
+COUNTDOWN_WORDS = ["countdown","new year countdown","time left"]
 ZONE = {
     "UTC": "UTC",
     "EST": "America/New_York",
@@ -132,6 +135,28 @@ def on_message(event, say):
     user = event.get("user")
     thread = event.get("thread_ts") or event.get("ts")
     channel = event.get("channel")
+
+
+    #NEW YEAR COUNTDOWN 
+    if clean_text  in COUNTDOWN_WORDS:
+        now = datetime.now(timezone.utc)
+        new_year = datetime(now.year + 1, 1, 1, tzinfo=timezone.utc)
+        time_left = new_year - now
+
+        if time_left.total_seconds() <= 0:
+            say(
+                text=f"MEOWWW :partyblob::yay-cat: :cat-heart: *HAPPY NEW YEAR* :cat-heart::partyblob::yay-cat: ",
+            )
+            return
+
+        hours = int(time_left.seconds // 3600)
+        min = int(time_left.seconds // 60 % 60)
+        sec = int(time_left.seconds % 60)
+
+        say(
+            text = f":yay-cat: <@{user}> ONLY {hours}h :{min}min :{sec}sec LEFT UNTIL 2027!!!!!! :yay-cat: :cat-heart:"
+        )
+        return
     
 
     #time 
@@ -194,10 +219,10 @@ def on_message(event, say):
 
     # Mention
     if any(f"<@{uid}>" in text for uid in ID):
-        say(
+        '''say(
             text=f" <@{user}>:cool-: Please allow me a moment to prepare a response.... I will get back to you its shorty!!!!! :cat-heart: ",
             thread_ts=thread
-        ) 
+        )''' 
 
         app.client.reactions_add(
                     channel=event.get("channel"),
@@ -302,10 +327,11 @@ def on_message(event, say):
             event.get("ts"),
             HIMOW_REACTION
         )
+        """
         say(
             text=f"MEOWWW :cat-heart: <@{user}> I am HIMOW CAT :cat-heart: ",
             thread_ts=thread
-        )
+        )"""
         return
 
     #sorry
@@ -315,10 +341,11 @@ def on_message(event, say):
             event.get("ts"),
             SORRY_REACTION
         )
+        '''
         say(
             text=f"MEOWWW :cat-heart: <@{user}> {random.choice(SORRY_REPLY)}",
             thread_ts=thread
-        )
+        )'''
         return
 
     #shutup
@@ -355,10 +382,10 @@ def on_message(event, say):
             event.get("ts"),
             THANK_HIMOW_REACTION
         )
-        say(
+        '''say(
             text=f"{random.choice(THANK_HIMOW_REPLY)}",
             thread_ts=thread
-        )
+        )'''
         return
 
     # blob
@@ -428,9 +455,112 @@ def exiting_members(event, say):
         channel=channel
     )
 
+def send_personal_new_year(channel):
+    try:
+        members = app.client.conversations_members(
+            channel=channel
+        )
+        for user_id in members["members"]:
+            if user_id == BOT_ID:
+                continue
+            try:
+                dm = app.client.conversations_open(
+                    users=user_id
+                )
+                app.client.chat_postMessage(
+                    channel=dm["channel"]["id"],
+                    text=(
+                        f":cat-heart: :partyblob::yay-cat: *HAPPY NEW YEAR 2027!!!* :partyblob::yay-cat: :cat-heart:\n\n"
+                        f":cat-heart: HAPPY HAPPY NEW YEAR AND NEW BEGINNING :cat-heart:\n\n"
+                        f"I HOPE YOUR 2027 IS FILLED WITH JOY, SUCCESS AND MEOWWW :cat-heart:\n\n"
+                        f"MAKE SO MANY PROJECTS AND HAVE FUN WITH MEOWWW :cat-heart:\n\n"
+                        f"— HIMOW CAT :himow:"
+                    )
+                )
+
+                print("NEW YEAR DM SENT TO:", user_id)
+
+            except SlackApiError as error:
+                print("NEW YEAR DM ERROR:", error.response["error"])
+
+    except SlackApiError as error:
+        print("MEMBER FETCH ERROR:", error.response["error"])
+
+
+# NEW YEAR CHANNEL MESSAGE
+def send_year_message(wait, zones):
+    time.sleep(max(0, wait))
+    channel = MAIN_CHANNEL_ID[0]
+    zone_text = ", ".join(zones)
+
+    try:
+        messages = app.client.chat_postMessage(
+            channel=channel,
+            text=(
+                f"<!channel>\n\n"
+                f":cat-heart: :partyblob::yay-cat: *HAPPY NEW YEAR 2027!!!* :partyblob::yay-cat: :cat-heart:\n\n"
+                f":cat-heart: HAPPY HAPPY NEW YEAR AND NEW BEGINNING :cat-heart:\n\n"
+                f"I HOPE YOUR 2027 IS FILLED WITH JOY, SUCCESS AND MEOWWW :cat-heart:\n\n"
+                f"MAKE SO MANY PROJECTS AND HAVE FUN WITH MEOWWW :cat-heart:\n\n"
+                f"— HIMOW CAT :himow:"
+            )
+        )
+
+        app.client.files_upload_v2(
+            channel=channel,
+            file=os.path.join(
+                os.path.dirname(__file__),
+                "assets",
+                "himow_new_year.webp"
+            ),
+            filename="himow_new_year.webp",
+            title="Himow Happy New Year 2027"
+        )
+
+        app.client.pins_add(
+            channel=channel,
+            timestamp=messages["ts"]
+        )
+
+        print("NEW YEAR ANNOUNCEMENT SENT:", zone_text)
+
+    except SlackApiError as error:
+        print("NEW YEAR ERROR:", error.response["error"])
+    except FileNotFoundError:
+        print("NEW YEAR IMAGE NOT FOUND. CHECK YOUR ASSETS FOLDER.")
+
+
+# NEW YEAR SCHEDULER
+def new_year_message():
+
+    now = datetime.now(timezone.utc)
+    announcements = {}
+
+    for name, zone in ZONE.items():
+        new_year = datetime(
+            2027, 1, 1, 0, 0,
+            tzinfo=ZoneInfo(zone)
+        )
+
+        new_time = new_year.astimezone(timezone.utc)
+
+        if new_time > now:
+            timestamp = new_time.timestamp()
+            if timestamp not in announcements:
+                announcements[timestamp] = []
+            announcements[timestamp].append(name)
+
+    for timestamp, zones in announcements.items():
+        wait = timestamp - now.timestamp()
+        threading.Thread(
+            target=send_year_message,
+            args=(wait, zones)
+        ).start()
+    print("NEW YEAR ")
+
 
 
 if __name__ == "__main__":
     print("meowWw krish")
+    threading.Thread(target=new_year_message).start()
     SocketModeHandler(app , os.environ.get("SLACK_APP_TOKEN")).start()
-    
