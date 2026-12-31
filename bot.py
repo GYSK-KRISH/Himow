@@ -84,6 +84,7 @@ meow_count = {}
 himow_count = {}
 
 THREAD_REPLY_COUNT = {}
+new_year_started = False
 
 def reply_limit(user, thread, say):
     key= (user, thread)
@@ -163,9 +164,9 @@ def on_message(event, say):
             )
             return
 
-        hours = int(time_left.seconds // 3600)
-        min = int(time_left.seconds // 60 % 60)
-        sec = int(time_left.seconds % 60)
+        hours = int(time_left.total_seconds() // 3600)
+        min = int(time_left.total_seconds() // 60 % 60)
+        sec = int(time_left.total_seconds() % 60)
 
         say(
             text = f":yay-cat: <@{user}> ONLY {hours}h :{min}min :{sec}sec LEFT UNTIL 2027!!!!!! :yay-cat: :cat-heart:"
@@ -520,44 +521,10 @@ def exiting_members(event, say):
         channel=channel
     )
 
-def send_personal_new_year(channel):
-    try:
-        members = app.client.conversations_members(
-            channel=channel
-        )
-        for user_id in members["members"]:
-            if user_id == BOT_ID:
-                continue
-            try:
-                dm = app.client.conversations_open(
-                    users=user_id
-                )
-                app.client.chat_postMessage(
-                    channel=dm["channel"]["id"],
-                    text=(
-                        f":cat-heart: :partyblob::yay-cat: *HAPPY NEW YEAR 2027!!!* :partyblob::yay-cat: :cat-heart:\n\n"
-                        f":cat-heart: HAPPY HAPPY NEW YEAR AND NEW BEGINNING :cat-heart:\n\n"
-                        f"I HOPE YOUR 2027 IS FILLED WITH JOY, SUCCESS AND MEOWWW :cat-heart:\n\n"
-                        f"MAKE SO MANY PROJECTS AND HAVE FUN WITH MEOWWW :cat-heart:\n\n"
-                        f"— HIMOW CAT :himow:"
-                    )
-                )
-
-                print("NEW YEAR DM SENT TO:", user_id)
-
-            except SlackApiError as error:
-                print("NEW YEAR DM ERROR:", error.response["error"])
-
-    except SlackApiError as error:
-        print("MEMBER FETCH ERROR:", error.response["error"])
 
 
 # NEW YEAR CHANNEL MESSAGE
-def send_year_message(wait, zones):
-    time.sleep(max(0, wait))
-    channel = zones[0]
-    zone_text = ", ".join(zones)
-
+def send_year_message(channel):
     try:
         messages = app.client.chat_postMessage(
             channel=channel,
@@ -587,7 +554,7 @@ def send_year_message(wait, zones):
             timestamp=messages["ts"]
         )
 
-        print("NEW YEAR ANNOUNCEMENT SENT:", zone_text)
+        print("NEW YEAR ANNOUNCEMENT SENT:", channel)
 
     except SlackApiError as error:
         print("NEW YEAR ERROR:", error.response["error"])
@@ -596,65 +563,32 @@ def send_year_message(wait, zones):
 
 
 # NEW YEAR SCHEDULER
-def new_year_message():
+def new_year_message(channel):
     print("woking new year message")
 
     for i in range(5):
         print(f"HAPPY NEW YEAR BY :himow: 2027 {i+1}/{5}")
 
-        for channel in MAIN_CHANNEL_ID:
-            send_year_message(0, [channel])
+        send_year_message(channel)
 
         if i < 5 - 1:
             time.sleep(5 * 60 * 60)
     print("NEW YEAR CELEBRATION REACHED THE END")
 
 
+@app.event("app_mention")
+def start_new_year(event):
+    global new_year_started
+    channel = event.get("channel")
 
-'''
-    now = datetime.now(timezone.utc)
-    announcements = {}
+    if not channel or new_year_started:
+        return
 
-    for name, zone in ZONE.items():
-        new_year = datetime(
-            2027, 1, 1, 0, 0,
-            tzinfo=ZoneInfo(zone)
-        )
-        
-        new_time = new_year.astimezone(timezone.utc)
+    new_year_started = True
+    threading.Thread(target=new_year_message,args=(channel,),daemon=True) .start()
 
-        if new_time > now:
-            timestamp = new_time.timestamp()
-            if timestamp not in announcements:
-                announcements[timestamp] = []
-            announcements[timestamp].append(name)
-
-    for timestamp, zones in announcements.items():
-        wait = timestamp - now.timestamp()
-        threading.Thread(
-            target=send_year_message,
-            args=(wait, zones)
-        ).start()
-
-    ist_time = datetime(
-        2027, 1, 1, 0, 0,
-        tzinfo=ZoneInfo("Asia/Kolkata")
-    )
-    
-    ist_utc = ist_time.astimezone(timezone.utc)
-    wait = (ist_utc - now).total_seconds()
-
-    if wait > 0:
-        threading.Thread(
-            target=lambda: (
-                time.sleep(wait),
-                send_personal_new_year(MAIN_CHANNEL_ID[0])
-            )
-        ).start()
-        
-    '''
 
 if __name__ == "__main__":
     print("meowWw krish")
-    threading.Thread(target=new_year_message).start()
+    #threading.Thread(target=new_year_message).start()
     SocketModeHandler(app , os.environ.get("SLACK_APP_TOKEN")).start()
