@@ -19,6 +19,8 @@ MADE FOR : SLACK
 - Message Reactions
 - Hacktimer leaderbord
 - Time conversion
+- New year responed
+- ranking word 
 
 
 

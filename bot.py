@@ -555,7 +555,7 @@ def send_personal_new_year(channel):
 # NEW YEAR CHANNEL MESSAGE
 def send_year_message(wait, zones):
     time.sleep(max(0, wait))
-    channel = MAIN_CHANNEL_ID[0]
+    channel = zones[0]
     zone_text = ", ".join(zones)
 
     try:
@@ -596,13 +596,13 @@ def send_year_message(wait, zones):
 
 
 # NEW YEAR SCHEDULER
-# NEW YEAR SCHEDULER
 def new_year_message():
 
     for i in range(5):
         print(f"HAPPY NEW YEAR BY :himow: 2027 {i+1}/{5}")
 
-        send_year_message(0, ["IST"])
+        for channel in MAIN_CHANNEL_ID:
+            send_year_message(0, [channel])
 
         if i < 5 - 1:
             time.sleep(5 * 60 * 60)
@@ -634,7 +634,6 @@ def new_year_message():
             target=send_year_message,
             args=(wait, zones)
         ).start()
-
 
     ist_time = datetime(
         2027, 1, 1, 0, 0,
