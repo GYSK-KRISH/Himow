@@ -19,7 +19,7 @@ ID = ["U0A8AA05GMC","U0AS3UCTVKK","U0ANSBEJBC7","U0C5YJG8XM4","U0BQKQB35H7","U0B
 SEPICAL_ID = ["U01PJ08PR7S" ]
 SEPICALNAME_WORD = [ "santa" ,"josias","josias aurel"]
 HELP_ID = ["F0CRG6AF00Z"]
-MAIN_CHANNEL_ID = ["C0CS8FW2UJC"]
+# MAIN_CHANNEL_ID = ["C0CS8FW2UJC"]
 BULLETIN_ID = ["C0CKT7C6NTW"]
 BOT_ID = app.client.auth_test()["user_id"]
 GREETING_WORDS = ["hi", "hii","elloo","elloooo","ellooo","hi <@{BOT_ID}>","hello","hello <@{BOT_ID}> ","hey","heyy","heyyy","heyyyy","heyyyyy","heyyyyyy","heyyyyyyy","heyyyyyyyy","heyyyyyyyyy","helow"]
@@ -597,6 +597,7 @@ def send_year_message(wait, zones):
 
 # NEW YEAR SCHEDULER
 def new_year_message():
+    print("woking new year message")
 
     for i in range(5):
         print(f"HAPPY NEW YEAR BY :himow: 2027 {i+1}/{5}")
